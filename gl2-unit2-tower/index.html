@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Locked in the Tower – Escape Room</title>
+<style>
+/* ============================================================
+   DESIGN – colours and basic settings
+   ============================================================ */
+:root{
+  --red:#7b1e22; --red-dark:#4f1215; --red-light:#a3343a;
+  --blue:#1f3561; --blue-dark:#132241; --blue-light:#2f4f8a;
+  --gold:#d4a72c; --gold-light:#f2d67e; --gold-dark:#8a6a12;
+  --parch:#f8f0dc; --parch-2:#eedfbd; --parch-3:#e2cd9e;
+  --ink:#2a1c0f; --ink-soft:#4a3722;
+  --ok:#1d6b34; --bad:#9c1c1c;
+  --radius:14px;
+  --shadow:0 10px 28px rgba(0,0,0,.45);
+  --serif:Georgia, "Times New Roman", Times, serif;
+  --sans:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px;-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; color:var(--ink); font-family:var(--sans); line-height:1.45;
+  background-color:#55504a;
+  /* stone wall, drawn with an inline SVG (no external file) */
+  background-image:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Crect width='160' height='80' fill='%23403c37'/%3E%3Crect x='2' y='2' width='76' height='36' rx='3' fill='%23625c54'/%3E%3Crect x='82' y='2' width='76' height='36' rx='3' fill='%23595349'/%3E%3Crect x='-38' y='42' width='76' height='36' rx='3' fill='%23575148'/%3E%3Crect x='42' y='42' width='76' height='36' rx='3' fill='%23665f56'/%3E%3Crect x='122' y='42' width='76' height='36' rx='3' fill='%23575148'/%3E%3C/svg%3E");
+  background-attachment:fixed, scroll;
+  -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+input,textarea{-webkit-user-select:text;user-select:text}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--gold-light);outline-offset:3px;border-radius:6px}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  padding:8px 20px; min-height:72px;
+  background:linear-gradient(180deg,var(--blue) 0%,var(--blue-dark) 100%);
+  border-bottom:4px solid var(--gold); color:#fff; box-shadow:0 4px 14px rgba(0,0,0,.4);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.brand svg{flex:0 0 auto}
+.brand-title{font-family:var(--serif);font-size:1.15rem;font-weight:bold;color:var(--gold-light);line-height:1.1}
+.brand-team{font-size:18px;opacity:.92}
+.doors{display:flex;gap:8px;align-items:flex-end}
+.door-btn{
+  width:44px; height:54px; padding:0; border:3px solid var(--gold-dark); border-bottom-width:4px;
+  border-radius:22px 22px 4px 4px; cursor:pointer; font:bold 18px var(--serif); color:var(--gold-light);
+  background:repeating-linear-gradient(90deg,#5b3618 0 9px,#4a2b12 9px 11px); position:relative;
+}
+.door-btn::after{content:"";position:absolute;right:5px;top:72%;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.door-btn.solved{background:radial-gradient(ellipse at 50% 70%,#fff3c4 0%,var(--gold) 70%);color:var(--red-dark);border-color:var(--gold-light)}
+.door-btn.solved::after{display:none}
+.door-btn.current{box-shadow:0 0 0 3px var(--blue-dark),0 0 0 6px var(--gold-light)}
+.door-btn:disabled{cursor:not-allowed;opacity:.75}
+.door-btn .lock{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:12px}
+.stats{display:flex;gap:10px;align-items:center}
+.stat{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(242,214,126,.5);
+  border-radius:10px;padding:6px 10px;min-height:44px;font-variant-numeric:tabular-nums;font-size:1rem}
+.stat svg{flex:0 0 auto}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  min-height:48px; min-width:48px; padding:10px 22px; border-radius:12px; cursor:pointer;
+  font:bold 1.05rem var(--sans); border:2px solid transparent; touch-action:manipulation;
+  transition:transform .08s ease, filter .15s ease;
+}
+.btn:active{transform:translateY(2px)}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{cursor:not-allowed;filter:grayscale(.7);opacity:.6;transform:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:var(--ink);border-color:var(--gold-dark);box-shadow:0 4px 0 var(--gold-dark)}
+.btn-red{background:linear-gradient(180deg,var(--red-light),var(--red));color:#fff;border-color:var(--red-dark);box-shadow:0 4px 0 var(--red-dark)}
+.btn-blue{background:linear-gradient(180deg,var(--blue-light),var(--blue));color:#fff;border-color:var(--blue-dark);box-shadow:0 4px 0 var(--blue-dark)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(242,214,126,.7);min-height:44px;padding:6px 14px;font-size:18px}
+.btn-big{font-size:1.25rem;padding:14px 40px;min-height:60px}
+
+/* ============================================================
+   MAIN CARD
+   ============================================================ */
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px;outline:none}
+.card{
+  background:linear-gradient(180deg,var(--parch) 0%,var(--parch-2) 100%);
+  border:3px solid var(--gold-dark); border-radius:var(--radius); box-shadow:var(--shadow), inset 0 0 0 4px rgba(255,255,255,.35), inset 0 0 40px rgba(138,106,18,.18);
+  padding:22px 26px;
+}
+h1,h2,h3{font-family:var(--serif);color:var(--red-dark);line-height:1.15;margin:0 0 .4em}
+h1{font-size:1.75rem}
+h2{font-size:1.3rem}
+h1:focus{outline:none}
+.room-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:3px double var(--gold-dark);padding-bottom:8px;margin-bottom:14px}
+.room-label{background:var(--red);color:#fff;font-weight:bold;border-radius:8px;padding:3px 12px;font-size:18px;letter-spacing:.03em}
+.room-head h1{margin:0}
+.task{font-size:1.05rem;font-weight:600;background:#fff8e6;border-left:6px solid var(--blue);border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.room-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;align-items:start}
+.side{position:sticky;top:96px;display:flex;flex-direction:column;gap:16px}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--ink-soft);text-align:center;color:transparent;line-height:1}
+
+/* speech bubbles */
+.speaker{display:flex;gap:14px;align-items:flex-start}
+.avatar{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:bold 1.3rem var(--serif);
+  border:3px solid var(--gold);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.avatar.eaton{background:var(--blue);color:var(--gold-light)}
+.avatar.sarah{background:var(--red);color:#fff}
+.speaker-name{font-weight:bold;font-size:18px;color:var(--ink-soft);margin-bottom:2px}
+.bubble{position:relative;background:#fff;border:2px solid var(--parch-3);border-radius:14px;padding:12px 16px;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.bubble::before{content:"";position:absolute;left:-12px;top:18px;border:10px solid transparent;border-right-color:var(--parch-3);border-left:0}
+.bubble::after{content:"";position:absolute;left:-9px;top:20px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.bubble p{margin:0 0 .5em}.bubble p:last-child{margin:0}
+
+/* ============================================================
+   INTRO / EXIT
+   ============================================================ */
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:24px;align-items:start}
+.intro-hero{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.rules{background:var(--blue);color:#fff;border-radius:12px;padding:16px 18px;border:3px solid var(--gold)}
+.rules h2{color:var(--gold-light)}
+.rules ol{margin:0;padding-left:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:flex;gap:10px;margin:0 0 10px;align-items:flex-start}
+.rules li::before{content:counter(r);flex:0 0 32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:bold;display:grid;place-items:center}
+.start-row{margin-top:20px;text-align:center}
+.exit-stats{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.exit-stat{flex:1 1 200px;background:var(--blue);color:#fff;border:3px solid var(--gold);border-radius:12px;padding:12px 16px;text-align:center}
+.exit-stat .num{display:block;font:bold 2rem var(--serif);color:var(--gold-light);font-variant-numeric:tabular-nums}
+.reflect label{display:block;font-weight:bold;margin:12px 0 4px}
+.reflect textarea{width:100%;min-height:70px;font:1rem var(--sans);padding:10px;border-radius:10px;border:2px solid var(--parch-3);background:#fff;color:var(--ink);resize:vertical}
+
+/* ============================================================
+   CODE PANEL + HINTS
+   ============================================================ */
+.code-panel{background:var(--red);color:#fff;border:3px solid var(--gold);border-radius:12px;padding:14px 16px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.code-panel label{display:block;font-weight:bold;margin-bottom:6px;color:var(--gold-light)}
+.code-input{width:100%;min-height:56px;font:bold 1.5rem/1 ui-monospace,"Courier New",monospace;letter-spacing:.2em;text-transform:uppercase;text-align:center;
+  border:3px solid var(--gold-dark);border-radius:10px;background:var(--parch);color:var(--ink);padding:8px 10px;margin-bottom:10px}
+.code-input:focus{outline:4px solid var(--gold-light);outline-offset:2px}
+.code-panel .btn{width:100%}
+.feedback{min-height:1.5em;margin:10px 0 0;font-weight:bold;text-align:center}
+.feedback.bad{color:#ffd9d9}
+.feedback.good{color:var(--gold-light)}
+.feedback.info{color:#fff}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.hint-box{background:#fffaf0;border:2px dashed var(--gold-dark);border-radius:12px;padding:12px 14px}
+.hint-buttons{display:flex;gap:10px;margin-bottom:12px}
+.hint-buttons .btn{flex:1}
+.hint-box .bubble{font-size:1rem}
+.hint-line{display:block}
+.hint-line b{color:var(--red)}
+.next-row{margin-top:10px}
+
+/* ============================================================
+   PUZZLES
+   ============================================================ */
+.wordbox{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border:3px solid var(--blue);border-radius:12px;background:#fff;margin-bottom:14px}
+.wordbox-title{width:100%;font-weight:bold;color:var(--blue);margin:0}
+.word{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--blue-light);background:#eef2fb;color:var(--blue-dark);
+  font:600 1rem var(--sans);cursor:pointer}
+.word[aria-pressed="true"]{background:var(--blue);color:#fff;text-decoration:line-through;text-decoration-thickness:2px}
+.clues{margin:0;padding-left:0;list-style:none;counter-reset:c}
+.clues li{counter-increment:c;display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.65);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.clues li::before,.qnum{content:counter(c);flex:0 0 34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:bold;display:grid;place-items:center}
+.choices{margin:0;padding:0;list-style:none}
+.choices li{background:rgba(255,255,255,.65);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.q-text{display:flex;gap:12px;align-items:flex-start;margin:0 0 8px}
+.q-text .qnum{flex:0 0 34px}
+.q-note{display:block;font-size:18px;font-style:italic;color:var(--ink-soft)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;padding-left:46px}
+.opt{min-height:48px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue-light);background:#fff;color:var(--blue-dark);
+  font:600 1rem var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.opt[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--gold)}
+.badge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:8px;background:var(--gold);color:var(--ink);font:bold 1.1rem ui-monospace,"Courier New",monospace;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.collected{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-weight:bold}
+.slot{display:inline-grid;place-items:center;width:44px;height:48px;border-radius:8px;border:3px solid var(--gold-dark);background:#fff;font:bold 1.3rem ui-monospace,"Courier New",monospace;color:var(--ink)}
+.facts{width:100%;border-collapse:separate;border-spacing:0;margin-bottom:14px;background:#fff;border:3px solid var(--blue);border-radius:12px;overflow:hidden;font-size:1rem}
+.facts caption{text-align:left;font-weight:bold;color:var(--blue);padding:0 0 6px}
+.facts th,.facts td{padding:7px 10px;text-align:left;border-bottom:1px solid #d9d2c0}
+.facts thead th{background:var(--blue);color:#fff}
+.facts tbody tr:nth-child(even){background:#f4efe2}
+.facts tbody tr:last-child td,.facts tbody tr:last-child th{border-bottom:0}
+.facts tbody th{font-weight:600}
+.map-wrap{background:#fff;border:3px solid var(--blue);border-radius:12px;padding:8px;margin-bottom:14px}
+.map-wrap svg{display:block;width:100%;height:auto}
+.directions{margin:0 0 10px;padding-left:0;list-style:none;counter-reset:c}
+.directions li{counter-increment:c;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.65);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.directions li::before{content:counter(c);flex:0 0 34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:bold;display:grid;place-items:center}
+.extra{background:#fff8e6;border:2px solid var(--gold);border-radius:10px;padding:8px 12px;margin:0;font-style:italic}
+.reading{background:#fffdf6;border:2px solid var(--parch-3);border-left:8px solid var(--red);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:1.05rem;line-height:1.6}
+.reading h2{margin-bottom:.3em}
+.fq{background:rgba(255,255,255,.65);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.fq-row{display:flex;gap:10px;flex-wrap:wrap;padding-left:46px;align-items:center}
+.fq input{flex:1 1 220px;min-height:48px;font:1rem var(--sans);padding:8px 12px;border-radius:10px;border:2px solid var(--blue-light);background:#fff;color:var(--ink)}
+.fq.ok input{border-color:var(--ok);background:#ecf8ef}
+.fq-fb{min-height:1.4em;padding-left:46px;margin:6px 0 0;font-weight:bold}
+.fq-fb.ok{color:var(--ok)}
+.fq-fb.bad{color:var(--bad)}
+
+/* ============================================================
+   DOOR ANIMATION + MODALS
+   ============================================================ */
+.door-overlay{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:rgba(10,12,24,.86)}
+.door-frame{position:relative;width:min(300px,60vw);height:min(400px,60vh);perspective:1100px;border:12px solid #6d6862;border-bottom:0;border-radius:150px 150px 0 0;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 60%,#fff8d6 0%,var(--gold-light) 30%,var(--gold) 65%,#7a5a0c 100%);box-shadow:0 0 60px rgba(242,214,126,.5)}
+.door-leaf{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#6b4220 0 22px,#57341a 22px 26px);
+  border:4px solid #3e250f;backface-visibility:hidden}
+.door-leaf::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #3e250f}
+.door-leaf.left{left:0;transform-origin:left center}
+.door-leaf.left::after{right:12px}
+.door-leaf.right{right:0;transform-origin:right center}
+.door-leaf.right::after{left:12px}
+.door-overlay.go .door-leaf.left{animation:openL 1.2s .25s ease-in forwards}
+.door-overlay.go .door-leaf.right{animation:openR 1.2s .25s ease-in forwards}
+@keyframes openL{to{transform:rotateY(-105deg)}}
+@keyframes openR{to{transform:rotateY(105deg)}}
+.door-text{font:bold 2.2rem var(--serif);color:var(--gold-light);text-shadow:0 3px 10px #000;margin:0}
+.door-overlay.go .door-text{animation:pop .5s ease}
+.modal-back{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{max-width:640px;width:100%;max-height:calc(100vh - 32px);overflow:auto;background:var(--parch);border:4px solid var(--gold);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.modal-actions{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.teacher-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:10px 0 16px}
+.teacher-list .btn{width:100%;font-size:18px;padding:8px 10px}
+.codes{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+.codes th,.codes td{padding:8px 10px;border-bottom:1px solid #ddd;text-align:left}
+.codes td.c{font:bold 1.15rem ui-monospace,"Courier New",monospace;letter-spacing:.1em;color:var(--red)}
+.teacher-note{font-size:18px;color:var(--ink-soft)}
+.stars{font-size:2.6rem;letter-spacing:.3em;color:var(--gold);text-shadow:0 2px 0 var(--gold-dark);text-align:center;margin:4px 0}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:900px){
+  .room-grid,.intro-grid{grid-template-columns:1fr}
+  .side{position:static}
+}
+@media (max-width:640px){
+  html{font-size:18px}
+  .topbar{padding:8px 12px;gap:10px}
+  main{padding:12px 10px 30px}
+  .card{padding:16px}
+  .opts,.fq-row,.fq-fb{padding-left:0}
+  .brand-title{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<noscript><p style="background:#fff;padding:20px;font-size:20px">Please turn on JavaScript to play this escape room.</p></noscript>
+
+<header class="topbar">
+  <div class="brand">
+    <svg width="42" height="46" viewBox="0 0 42 46" aria-hidden="true">
+      <path d="M3 44V14h5v-6h5v6h5V8h6v6h5V8h5v6h5v30z" fill="#d4a72c" stroke="#8a6a12" stroke-width="2"/>
+      <path d="M17 44V32a4 4 0 0 1 8 0v12z" fill="#132241"/>
+      <rect x="9" y="20" width="4" height="7" fill="#132241"/><rect x="29" y="20" width="4" height="7" fill="#132241"/>
+    </svg>
+    <div>
+      <div class="brand-title" id="brandTitle">Locked in the Tower</div>
+      <div class="brand-team" id="brandTeam">Team Stonebridge</div>
+    </div>
+  </div>
+  <nav class="doors" id="doors" aria-label="Progress"></nav>
+  <div class="stats">
+    <div class="stat" title="Time">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="9" fill="none" stroke="#f2d67e" stroke-width="2.5"/><path d="M12 8v5l3 2M9 2h6" stroke="#f2d67e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <span class="sr-only">Time:</span><span id="timer">00:00</span>
+    </div>
+    <div class="stat" title="Hints used">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z" fill="none" stroke="#f2d67e" stroke-width="2.3"/><path d="M9 21h6" stroke="#f2d67e" stroke-width="2.3" stroke-linecap="round"/></svg>
+      <span class="sr-only">Hints used:</span><span id="hintCount">0</span>
+    </div>
+    <button type="button" class="btn btn-ghost" id="restartBtn">Restart</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<div id="doorOverlay" class="door-overlay" hidden aria-hidden="true">
+  <div class="door-frame"><div class="door-leaf left"></div><div class="door-leaf right"></div></div>
+  <p class="door-text" id="doorText">The door opens!</p>
+</div>
+<div id="modalRoot"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ##########################################################################
+   CONTENT – all texts of the game.  Change texts here only.
+   --------------------------------------------------------------------------
+   • Codes are stored in Base64 (codeB64) so they are not readable at once.
+     New code: open the browser console (F12) and type  btoa("NEWCODE")
+     → copy the result into codeB64.  Example: btoa("CROWN") = "Q1JPV04="
+   • "___" in a text is shown as a blank line.
+   • Room 2/3: "value" is the number/letter that appears after a click.
+   • Finale: "groups" = lists of accepted words; "min" = how many groups
+     must be found in the answer. "neededForExit": must be correct before
+     the exit code works.
+   ########################################################################## */
+const CONTENT = {
+  title: "Locked in the Tower",
+  team: "Team Stonebridge",
+
+  ui: {
+    openDoor: "Open the door",
+    codeLabel: "Type the code:",
+    wrong: "Not correct. Try again!",
+    empty: "Please type a code first.",
+    doorOpens: "The door opens!",
+    nextRoom: "Go to the next room",
+    hint1: "Hint 1",
+    hint2: "Hint 2",
+    sarahName: "Sarah (mudlark)",
+    sarahIdle: "Hi, I'm Sarah! Are you stuck? Click on a hint card.",
+    eatonName: "Mr Eaton",
+    restart: "Restart",
+    restartTitle: "Start again?",
+    restartQuestion: "Do you really want to start again? Your time and your hints will be deleted.",
+    yes: "Yes, start again",
+    no: "No, go back",
+    check: "Check",
+    correct: "✓",
+    lookAgain: "Look at the text again.",
+    yourNumbers: "Your numbers:",
+    yourLetters: "Your letters:",
+    finaleLocked: "First answer questions 1, 3, 4 and 5 correctly.",
+    wordBox: "Word box",
+    timeLabel: "Your time",
+    hintsLabel: "Hints used",
+    playAgain: "Play again",
+    writeHere: "Write your answer here …",
+    talk: "Talk in your group:"
+  },
+
+  intro: {
+    heading: "Locked in the Tower",
+    text: "Hello Team Stonebridge! This is Mr Eaton. We have a big problem! Karam, Ty, Ruby and Ryan went into a room at the Tower of London. Then the door closed, and now they are locked in. The guards are going to close the Tower at six o'clock. Can you help? In every room there is a puzzle. Solve it, find the code and open the next door. Please hurry up!",
+    rulesTitle: "Rules",
+    rules: [
+      "Read the clues together.",
+      "Speak English in your group.",
+      "Type the code. If it is right, the door opens.",
+      "Stuck? Use a hint card from Sarah."
+    ],
+    start: "Start"
+  },
+
+  rooms: [
+    {
+      id: "room1", label: "Room 1", title: "Transport & Sights",
+      codeB64: "Q1JPV04=",                     /* CROWN */
+      task: "The door has a password. Read the clues, find the words in the box and write the first letters in order.",
+      hints: ["Read the clues again. Which words are in the box?", "The first letter of clue 1 is C."],
+      puzzle: {
+        type: "wordbox",
+        words: ["cathedral", "royal", "opposite", "wedding", "night", "bridge", "statue", "column"],
+        clues: [
+          "A very big church in a city. St Paul's is one.",
+          "Of a king or a queen: the ___ family.",
+          "The school is ___ the library: on the other side of the street.",
+          "A big party when two people get married.",
+          "The dark time between evening and morning."
+        ]
+      }
+    },
+    {
+      id: "room2", label: "Room 2", title: "Going-to Plans",
+      codeB64: "NDYzNw==",                     /* 4637 */
+      task: "The friends have a plan. Choose the correct form. Every answer has a number. Type the four numbers in order.",
+      hints: ["Look at the subject: is it one person or two?", "Use am, is or are before going to."],
+      puzzle: {
+        type: "choice", collectLabel: "yourNumbers",
+        questions: [
+          { text: "Mr Eaton ___ join the friends on their tour.",
+            options: [{ t: "is going to", value: "4" }, { t: "are going to", value: "8" }, { t: "going to", value: "2" }] },
+          { text: "Karam and Ruby ___ meet Sarah at the bridge.",
+            options: [{ t: "is going to", value: "1" }, { t: "are going to", value: "6" }, { t: "am going to", value: "9" }] },
+          { text: "Ty ___ going to climb the column. It's too high!",
+            options: [{ t: "isn't", value: "3" }, { t: "aren't", value: "8" }, { t: "don't", value: "1" }] },
+          { text: "What ___ the friends going to do next?",
+            options: [{ t: "are", value: "7" }, { t: "is", value: "0" }, { t: "do", value: "5" }] }
+        ]
+      }
+    },
+    {
+      id: "room3", label: "Room 3", title: "Comparing Sights",
+      codeB64: "R0FURQ==",                     /* GATE */
+      task: "Read the facts. Choose the correct form. Every answer has a letter. Type the four letters in order.",
+      hints: ["Look at the numbers in the fact table.", "Which sight has the biggest number?"],
+      puzzle: {
+        type: "choice", collectLabel: "yourLetters",
+        facts: {
+          caption: "Fact table",
+          head: ["Sight", "Height / Rooms", "Ticket", "Year"],
+          rows: [
+            ["London Eye", "135 m high", "£28", "2000"],
+            ["St Paul's Cathedral", "111 m high", "£17", "1666"],
+            ["Buckingham Palace", "775 rooms", "£26.50", "1703"],
+            ["Tower of London", "27 m high", "free", "1078"],
+            ["Houses of Parliament", "1100 rooms", "£19.50", "1840"],
+            ["British Museum", "20 m high", "£22", "1077"]
+          ]
+        },
+        questions: [
+          { text: "The Tower of London is ___ than Buckingham Palace.",
+            options: [{ t: "older", value: "G" }, { t: "newer", value: "K" }, { t: "more old", value: "S" }] },
+          { text: "The London Eye is the ___ sight.", note: "(Look only at sights with a height in metres.)",
+            options: [{ t: "tallest", value: "A" }, { t: "most tall", value: "R" }, { t: "tallest than", value: "M" }] },
+          { text: "The Tower of London is not ___ expensive ___ the London Eye.",
+            options: [{ t: "as … as", value: "T" }, { t: "than … as", value: "D" }, { t: "as … than", value: "P" }] },
+          { text: "Buckingham Palace is ___ than the Houses of Parliament.",
+            options: [{ t: "more expensive", value: "E" }, { t: "expensiver", value: "L" }, { t: "most expensive", value: "N" }] }
+        ]
+      }
+    },
+    {
+      id: "room4", label: "Room 4", title: "Finding the Way",
+      codeB64: "UkFWRU4=",                     /* RAVEN */
+      task: "The friends are in the cell. Follow Mr Eaton's directions on the map. Which gate is the right one? Type the word on the gate.",
+      hints: ["Put your finger on the cell and follow the street.", "After the crossing you go left."],
+      puzzle: {
+        type: "map",
+        directionsTitle: "Mr Eaton's directions",
+        directions: [
+          "Leave the cell and go straight.",
+          "At the crossing, turn left.",
+          "Go past the kitchen.",
+          "Go straight to the end of the street."
+        ],
+        extra: "The Crown Jewels House is opposite the kitchen.",
+        /* labels on the map */
+        map: {
+          north: "N", cell: "CELL", start: "You are here",
+          nw: ["Crown Jewels", "House"], ne: ["Chapel"], sw: ["Kitchen"], se: ["Guard", "House"],
+          gateNorth: "KING", gateEast: "QUEEN", gateWest: "RAVEN"
+        }
+      }
+    },
+    {
+      id: "finale", label: "Final room", title: "The Tower and its Ravens",
+      codeB64: "MTA2Ng==",                     /* 1066 */
+      task: "Scan the text. Answer the questions. The year in question 2 is the code for the exit door.",
+      hints: ["Scan for numbers.", "Look at the first sentence about William."],
+      puzzle: {
+        type: "reading",
+        textTitle: "The Tower and its Ravens",
+        text: "The Tower of London is almost 1,000 years old. William the Conqueror became king in 1066. Later, he started to build it. The Tower was a royal home, a prison and even a zoo. Today, ravens live in the Tower. A legend says: if the ravens leave, the kingdom will fall. So there are always at least six ravens. The Beefeaters look after the Tower. They wear blue and red uniforms. Tourists come to see the ravens and the Crown Jewels.",
+        questions: [
+          { q: "Who started to build the Tower?",
+            groups: [["william", "wiliam", "conqueror", "conquerer"]], min: 1, neededForExit: true },
+          { q: "In which year did he become king?",
+            groups: [["1066"]], min: 1, neededForExit: false },
+          { q: "What was the Tower before it was a tourist attraction? Name two things.",
+            groups: [["royal home", "royal", "home", "palace"], ["prison", "jail"], ["zoo"]], min: 2, neededForExit: true },
+          { q: "How many ravens are there at least?",
+            groups: [["six", "6"]], min: 1, neededForExit: true },
+          { q: "What do the Beefeaters wear?",
+            groups: [["blue"], ["red"]], min: 2, neededForExit: true }
+        ]
+      }
+    }
+  ],
+
+  exit: {
+    heading: "You did it!",
+    text: "The door is open! Karam, Ty, Ruby and Ryan are free! Thank you, Team Stonebridge! This is Mr Eaton: you were fantastic. The Tower closes at six o'clock, and we are right on time.",
+    questions: ["Which room was the hardest?", "Which clue did you like best?"]
+  },
+
+  /* Teacher mode (for the teacher only – German) */
+  teacher: {
+    title: "Lehrermodus",
+    jump: "Springen zu:",
+    codes: "Codes",
+    intro: "Intro",
+    exit: "Exit",
+    close: "Schließen",
+    note: "Öffnen: Strg+Shift+T oder 3 Sekunden auf eine freie Bildschirmecke drücken. Springen schaltet alle Räume bis zur Zielseite frei."
+  }
+};
+/* ##########################################################################
+   END OF CONTENT – below is the game engine
+   ########################################################################## */
+
+(function () {
+  const STORE_KEY = "tower-escape-v1";
+  const ROOMS = CONTENT.rooms;
+  const EXIT = ROOMS.length + 1;               /* page index of the exit page */
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const main = $("#main");
+
+  /* ---------- helpers ---------- */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const blankify = s => esc(s).replace(/_{3,}/g, '<span class="blank" aria-label="blank">___</span>');
+  const normCode = s => String(s || "").toUpperCase().replace(/\s+/g, "");
+  const normText = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  const decode = b64 => { try { return atob(b64); } catch (e) { return ""; } };
+  const announce = msg => { const l = $("#live"); l.textContent = ""; setTimeout(() => { l.textContent = msg; }, 30); };
+  function fmtTime(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    const p = n => String(n).padStart(2, "0");
+    return h ? h + ":" + p(m) + ":" + p(s) : p(m) + ":" + p(s);
+  }
+
+  /* ---------- state (sessionStorage, safe) ---------- */
+  const fresh = () => ({ v: 1, page: 0, unlocked: 0, hints: {}, choices: {}, finale: {}, reflect: {}, startedAt: null, finishedAt: null });
+  function load() {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(STORE_KEY));
+      if (s && s.v === 1 && typeof s.page === "number") return Object.assign(fresh(), s);
+    } catch (e) { /* storage blocked or broken – start fresh */ }
+    return fresh();
+  }
+  function save() { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+  let state = load();
+  state.page = Math.min(Math.max(0, state.page), state.unlocked, EXIT);
+
+  const totalHints = () => Object.keys(state.hints).reduce((a, k) => a + (state.hints[k] || 0), 0);
+  const elapsed = () => state.startedAt ? (state.finishedAt || Date.now()) - state.startedAt : 0;
+
+  /* ---------- top bar ---------- */
+  function renderTop() {
+    $("#brandTitle").textContent = CONTENT.title;
+    $("#brandTeam").textContent = CONTENT.team;
+    $("#restartBtn").textContent = CONTENT.ui.restart;
+    $("#hintCount").textContent = totalHints();
+    $("#doors").innerHTML = ROOMS.map((r, i) => {
+      const idx = i + 1, solved = state.unlocked > idx, locked = idx > state.unlocked;
+      const label = i === ROOMS.length - 1 ? "★" : String(idx);
+      const status = solved ? "open" : locked ? "locked" : "current room";
+      return `<button type="button" class="door-btn${solved ? " solved" : ""}${state.page === idx ? " current" : ""}" data-go="${idx}"
+        ${locked ? "disabled" : ""} aria-label="${esc(r.label)}: ${status}" ${state.page === idx ? 'aria-current="page"' : ""}>${label}</button>`;
+    }).join("");
+    updateTimer();
+  }
+  function updateTimer() { $("#timer").textContent = fmtTime(elapsed()); }
+  setInterval(updateTimer, 1000);
+
+  /* ---------- navigation ---------- */
+  function go(idx) {
+    state.page = Math.min(Math.max(0, idx), EXIT);
+    save();
+    render();
+    window.scrollTo(0, 0);
+    const h = $("#pageTitle"); if (h) h.focus({ preventScroll: true });
+  }
+  function render() {
+    if (state.page === 0) renderIntro();
+    else if (state.page === EXIT) renderExit();
+    else renderRoom(state.page);
+    renderTop();
+  }
+
+  /* ---------- intro ---------- */
+  function renderIntro() {
+    const c = CONTENT.intro;
+    main.innerHTML = `
+      <section class="card">
+        <div class="intro-hero">${towerSVG(80)}<h1 id="pageTitle" tabindex="-1">${esc(c.heading)}</h1></div>
+        <div class="intro-grid">
+          <div class="speaker">
+            <div class="avatar eaton" aria-hidden="true">ME</div>
+            <div><div class="speaker-name">${esc(CONTENT.ui.eatonName)}</div>
+              <div class="bubble"><p>${esc(c.text)}</p></div></div>
+          </div>
+          <div class="rules"><h2>${esc(c.rulesTitle)}</h2><ol>${c.rules.map(r => `<li><span>${esc(r)}</span></li>`).join("")}</ol></div>
+        </div>
+        <div class="start-row"><button type="button" class="btn btn-red btn-big" id="startBtn">${esc(c.start)}</button></div>
+      </section>`;
+    $("#startBtn").addEventListener("click", () => {
+      if (!state.startedAt) state.startedAt = Date.now();
+      state.unlocked = Math.max(state.unlocked, 1);
+      go(1);
+    });
+  }
+
+  /* ---------- rooms ---------- */
+  function renderRoom(idx) {
+    const room = ROOMS[idx - 1];
+    main.innerHTML = `
+      <section class="card">
+        <div class="room-head"><span class="room-label">${esc(room.label)}</span><h1 id="pageTitle" tabindex="-1">${esc(room.title)}</h1></div>
+        <div class="room-grid">
+          <div class="puzzle">
+            <p class="task">${esc(room.task)}</p>
+            ${puzzleHTML(room)}
+          </div>
+          <aside class="side">${codeHTML(room, idx)}${hintHTML(room)}</aside>
+        </div>
+      </section>`;
+    bindPuzzle(room);
+    bindCode(room, idx);
+    bindHints(room);
+  }
+
+  function puzzleHTML(room) {
+    const p = room.puzzle;
+    if (p.type === "wordbox") {
+      return `<div class="wordbox" role="group" aria-label="${esc(CONTENT.ui.wordBox)}">
+          <p class="wordbox-title">${esc(CONTENT.ui.wordBox)}</p>
+          ${p.words.map(w => `<button type="button" class="word" aria-pressed="false">${esc(w)}</button>`).join("")}
+        </div>
+        <ol class="clues">${p.clues.map(c => `<li><span>${blankify(c)}</span></li>`).join("")}</ol>`;
+    }
+    if (p.type === "choice") {
+      let html = "";
+      if (p.facts) {
+        html += `<table class="facts"><caption>${esc(p.facts.caption)}</caption>
+          <thead><tr>${p.facts.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+          <tbody>${p.facts.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      }
+      html += `<ol class="choices">${p.questions.map((q, qi) => `
+        <li><p class="q-text"><span class="qnum" aria-hidden="true">${qi + 1}</span>
+          <span><span class="sr-only">Question ${qi + 1}: </span>${blankify(q.text)}${q.note ? `<span class="q-note">${esc(q.note)}</span>` : ""}</span></p>
+          <div class="opts" role="group" aria-label="Question ${qi + 1}">${q.options.map((o, oi) =>
+            `<button type="button" class="opt" data-q="${qi}" data-o="${oi}" aria-pressed="false">${esc(o.t)}</button>`).join("")}</div>
+        </li>`).join("")}</ol>
+        <div class="collected" aria-live="polite"><span>${esc(CONTENT.ui[p.collectLabel] || "")}</span><span id="slots"></span></div>`;
+      return html;
+    }
+    if (p.type === "map") {
+      return `<div class="map-wrap">${mapSVG(p.map)}</div>
+        <h2>${esc(p.directionsTitle)}</h2>
+        <ol class="directions">${p.directions.map(d => `<li><span>${esc(d)}</span></li>`).join("")}</ol>
+        <p class="extra">${esc(p.extra)}</p>`;
+    }
+    if (p.type === "reading") {
+      return `<article class="reading"><h2>${esc(p.textTitle)}</h2><p>${esc(p.text)}</p></article>
+        <div class="finale-qs">${p.questions.map((q, qi) => `
+          <div class="fq" data-fq="${qi}">
+            <p class="q-text"><span class="qnum" aria-hidden="true">${qi + 1}</span><label for="fq${qi}">${esc(q.q)}</label></p>
+            <div class="fq-row"><input id="fq${qi}" type="text" autocomplete="off" spellcheck="false">
+              <button type="button" class="btn btn-blue" data-check="${qi}">${esc(CONTENT.ui.check)}</button></div>
+            <p class="fq-fb" id="fqfb${qi}" aria-live="polite"></p>
+          </div>`).join("")}</div>`;
+    }
+    return "";
+  }
+
+  function bindPuzzle(room) {
+    const p = room.puzzle;
+    if (p.type === "wordbox") {
+      $$(".word").forEach(b => b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true")));
+    }
+    if (p.type === "choice") {
+      const sel = state.choices[room.id] || (state.choices[room.id] = {});
+      const paint = () => {
+        $$(".opt").forEach(b => {
+          const q = +b.dataset.q, o = +b.dataset.o, on = sel[q] === o;
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          const old = $(".badge", b); if (old) old.remove();
+          if (on) b.insertAdjacentHTML("beforeend", `<span class="badge">${esc(p.questions[q].options[o].value)}</span>`);
+        });
+        $("#slots").innerHTML = p.questions.map((q, qi) =>
+          `<span class="slot">${sel[qi] !== undefined ? esc(q.options[sel[qi]].value) : "_"}</span>`).join(" ");
+      };
+      $$(".opt").forEach(b => b.addEventListener("click", () => { sel[+b.dataset.q] = +b.dataset.o; save(); paint(); }));
+      paint();
+    }
+    if (p.type === "reading") {
+      p.questions.forEach((q, qi) => {
+        const saved = state.finale[qi];
+        const input = $("#fq" + qi);
+        if (saved) { input.value = saved.text || ""; if (saved.ok) showFq(qi, true); }
+        const check = () => {
+          const ok = checkAnswer(q, input.value);
+          state.finale[qi] = { text: input.value, ok };
+          save();
+          showFq(qi, ok);
+        };
+        $(`[data-check="${qi}"]`).addEventListener("click", check);
+        input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(); } });
+        input.addEventListener("input", () => { if (state.finale[qi] && state.finale[qi].ok) { state.finale[qi].ok = false; save(); showFq(qi, null); } });
+      });
+    }
+  }
+  function showFq(qi, ok) {
+    const box = $(`[data-fq="${qi}"]`), fb = $("#fqfb" + qi);
+    box.classList.toggle("ok", ok === true);
+    fb.className = "fq-fb" + (ok === true ? " ok" : ok === false ? " bad" : "");
+    fb.textContent = ok === true ? CONTENT.ui.correct : ok === false ? CONTENT.ui.lookAgain : "";
+  }
+  function checkAnswer(q, answer) {
+    const t = " " + normText(answer) + " ";
+    if (t.trim() === "") return false;
+    const hit = kw => new RegExp("(^| )" + normText(kw).replace(/ /g, " +") + "s?( |$)").test(t);
+    return q.groups.filter(g => g.some(hit)).length >= q.min;
+  }
+  function finaleReady(room) {
+    return room.puzzle.questions.every((q, qi) => !q.neededForExit || (state.finale[qi] && state.finale[qi].ok));
+  }
+
+  /* ---------- code input ---------- */
+  function codeHTML(room, idx) {
+    const numeric = /^\d+$/.test(decode(room.codeB64));
+    const solved = state.unlocked > idx;
+    return `<form class="code-panel" id="codeForm" autocomplete="off" novalidate>
+        <label for="codeInput">${esc(CONTENT.ui.codeLabel)}</label>
+        <input class="code-input" id="codeInput" type="text" inputmode="${numeric ? "numeric" : "text"}"
+          autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="24">
+        <button type="submit" class="btn btn-gold">${esc(CONTENT.ui.openDoor)}</button>
+        <p class="feedback" id="codeFeedback" role="status" aria-live="assertive"></p>
+        ${solved ? `<div class="next-row"><button type="button" class="btn btn-blue" id="nextBtn">${esc(CONTENT.ui.nextRoom)} →</button></div>` : ""}
+      </form>`;
+  }
+  function bindCode(room, idx) {
+    const form = $("#codeForm"), input = $("#codeInput"), fb = $("#codeFeedback");
+    const nb = $("#nextBtn"); if (nb) nb.addEventListener("click", () => go(idx + 1));
+    const fail = msg => {
+      input.value = "";
+      fb.className = "feedback bad"; fb.textContent = msg;
+      form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+      input.focus();
+    };
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const val = normCode(input.value);
+      if (!val) { fb.className = "feedback info"; fb.textContent = CONTENT.ui.empty; input.focus(); return; }
+      if (room.puzzle.type === "reading" && !finaleReady(room)) { fail(CONTENT.ui.finaleLocked); return; }
+      if (val === normCode(decode(room.codeB64))) {
+        fb.className = "feedback good"; fb.textContent = CONTENT.ui.doorOpens;
+        input.blur();
+        state.unlocked = Math.max(state.unlocked, idx + 1);
+        if (idx + 1 === EXIT && !state.finishedAt) state.finishedAt = Date.now();
+        save();
+        openDoor(() => go(idx + 1));
+      } else {
+        fail(CONTENT.ui.wrong);
+      }
+    });
+  }
+
+  /* ---------- hints ---------- */
+  function hintHTML(room) {
+    return `<div class="hint-box">
+        <div class="hint-buttons">
+          <button type="button" class="btn btn-red" id="hint1">${esc(CONTENT.ui.hint1)}</button>
+          <button type="button" class="btn btn-red" id="hint2">${esc(CONTENT.ui.hint2)}</button>
+        </div>
+        <div class="speaker">
+          <div class="avatar sarah" aria-hidden="true">S</div>
+          <div style="flex:1"><div class="speaker-name">${esc(CONTENT.ui.sarahName)}</div>
+            <div class="bubble" id="hintBubble" aria-live="polite"></div></div>
+        </div>
+      </div>`;
+  }
+  function bindHints(room) {
+    const paint = () => {
+      const n = state.hints[room.id] || 0;
+      $("#hint2").disabled = n < 1;
+      $("#hint2").setAttribute("aria-disabled", n < 1 ? "true" : "false");
+      $("#hintBubble").innerHTML = n === 0 ? `<p>${esc(CONTENT.ui.sarahIdle)}</p>` :
+        room.hints.slice(0, n).map((h, i) => `<p class="hint-line"><b>${esc(CONTENT.ui["hint" + (i + 1)])}:</b> ${esc(h)}</p>`).join("");
+      $("#hintCount").textContent = totalHints();
+    };
+    const use = level => {
+      const n = state.hints[room.id] || 0;
+      if (level === 2 && n < 1) return;
+      if (level > n) { state.hints[room.id] = level; save(); }
+      paint();
+    };
+    $("#hint1").addEventListener("click", () => use(1));
+    $("#hint2").addEventListener("click", () => use(2));
+    paint();
+  }
+
+  /* ---------- exit ---------- */
+  function renderExit() {
+    const c = CONTENT.exit;
+    if (!state.finishedAt && state.startedAt) { state.finishedAt = Date.now(); save(); }
+    main.innerHTML = `
+      <section class="card">
+        <div class="stars" aria-hidden="true">★ ★ ★</div>
+        <h1 id="pageTitle" tabindex="-1" style="text-align:center;font-size:2.2rem">${esc(c.heading)}</h1>
+        <div class="speaker" style="max-width:860px;margin:10px auto">
+          <div class="avatar eaton" aria-hidden="true">ME</div>
+          <div><div class="speaker-name">${esc(CONTENT.ui.eatonName)}</div><div class="bubble"><p>${esc(c.text)}</p></div></div>
+        </div>
+        <div class="exit-stats" style="max-width:860px;margin:16px auto">
+          <div class="exit-stat">${esc(CONTENT.ui.timeLabel)}<span class="num" id="finalTime">${fmtTime(elapsed())}</span></div>
+          <div class="exit-stat">${esc(CONTENT.ui.hintsLabel)}<span class="num" id="finalHints">${totalHints()}</span></div>
+        </div>
+        <div class="reflect" style="max-width:860px;margin:0 auto">
+          <h2>${esc(CONTENT.ui.talk)}</h2>
+          ${c.questions.map((q, i) => `<label for="rf${i}">${esc(q)}</label><textarea id="rf${i}" placeholder="${esc(CONTENT.ui.writeHere)}">${esc(state.reflect[i] || "")}</textarea>`).join("")}
+          <div class="start-row"><button type="button" class="btn btn-red" id="againBtn">${esc(CONTENT.ui.playAgain)}</button></div>
+        </div>
+      </section>`;
+    c.questions.forEach((q, i) => $("#rf" + i).addEventListener("input", e => { state.reflect[i] = e.target.value; save(); }));
+    $("#againBtn").addEventListener("click", askRestart);
+  }
+
+  /* ---------- door animation ---------- */
+  let busy = false;
+  function openDoor(done) {
+    if (busy) return; busy = true;
+    const ov = $("#doorOverlay");
+    $("#doorText").textContent = CONTENT.ui.doorOpens;
+    ov.hidden = false; ov.classList.remove("go"); void ov.offsetWidth; ov.classList.add("go");
+    announce(CONTENT.ui.doorOpens);
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => { ov.hidden = true; ov.classList.remove("go"); busy = false; done(); }, reduce ? 900 : 1800);
+  }
+
+  /* ---------- modal dialogs ---------- */
+  let lastFocus = null;
+  function openModal(html, onReady) {
+    lastFocus = document.activeElement;
+    const root = $("#modalRoot");
+    root.innerHTML = `<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">${html}</div></div>`;
+    $("#modalBack").addEventListener("click", e => { if (e.target.id === "modalBack") closeModal(); });
+    onReady && onReady();
+    const first = $(".modal [data-autofocus]") || $(".modal button");
+    first && first.focus();
+  }
+  function closeModal() {
+    $("#modalRoot").innerHTML = "";
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  const modalOpen = () => !!$("#modalBack");
+  document.addEventListener("keydown", e => {
+    if (!modalOpen()) return;
+    if (e.key === "Escape") { e.preventDefault(); closeModal(); }
+    if (e.key === "Tab") {                                   /* keep focus inside dialog */
+      const f = $$(".modal button, .modal input, .modal textarea");
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  function askRestart() {
+    const u = CONTENT.ui;
+    openModal(`<h2 id="modalTitle">${esc(u.restartTitle)}</h2><p>${esc(u.restartQuestion)}</p>
+      <div class="modal-actions"><button type="button" class="btn btn-blue" id="mNo" data-autofocus>${esc(u.no)}</button>
+      <button type="button" class="btn btn-red" id="mYes">${esc(u.yes)}</button></div>`, () => {
+      $("#mNo").addEventListener("click", closeModal);
+      $("#mYes").addEventListener("click", () => { closeModal(); state = fresh(); save(); go(0); });
+    });
+  }
+  $("#restartBtn").addEventListener("click", askRestart);
+
+  /* ---------- teacher mode ---------- */
+  function openTeacher() {
+    if (modalOpen()) return;
+    const t = CONTENT.teacher;
+    const pages = [{ i: 0, name: t.intro }].concat(ROOMS.map((r, i) => ({ i: i + 1, name: r.label + ": " + r.title })), [{ i: EXIT, name: t.exit }]);
+    openModal(`<h2 id="modalTitle">${esc(t.title)}</h2>
+      <p class="teacher-note">${esc(t.note)}</p>
+      <h3>${esc(t.jump)}</h3>
+      <div class="teacher-list">${pages.map(p => `<button type="button" class="btn btn-blue" data-jump="${p.i}">${esc(p.name)}</button>`).join("")}</div>
+      <h3>${esc(t.codes)}</h3>
+      <table class="codes"><tbody>${ROOMS.map(r => `<tr><th scope="row">${esc(r.label)}: ${esc(r.title)}</th><td class="c">${esc(decode(r.codeB64))}</td></tr>`).join("")}</tbody></table>
+      <div class="modal-actions"><button type="button" class="btn btn-red" id="tClose" data-autofocus>${esc(t.close)}</button></div>`, () => {
+      $("#tClose").addEventListener("click", closeModal);
+      $$("[data-jump]").forEach(b => b.addEventListener("click", () => {
+        const i = +b.dataset.jump;
+        if (i > 0 && !state.startedAt) state.startedAt = Date.now();
+        state.unlocked = Math.max(state.unlocked, i);
+        if (i === EXIT && !state.finishedAt) state.finishedAt = Date.now();
+        closeModal(); go(i);
+      }));
+    });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey && e.shiftKey && (e.key === "T" || e.key === "t" || e.code === "KeyT")) {
+      e.preventDefault();
+      modalOpen() ? closeModal() : openTeacher();
+    }
+  });
+  /* long press (3 s) on a free screen corner – not on buttons or fields */
+  let lp = null;
+  const cancelLP = () => { if (lp) { clearTimeout(lp.timer); lp = null; } };
+  document.addEventListener("pointerdown", e => {
+    if (modalOpen() || e.target.closest("button, a, input, textarea, select, label, .opt, .word")) return;
+    const m = 90, w = window.innerWidth, h = window.innerHeight;
+    const nearX = e.clientX < m || e.clientX > w - m, nearY = e.clientY < m || e.clientY > h - m;
+    if (!(nearX && nearY)) return;
+    cancelLP();
+    lp = { x: e.clientX, y: e.clientY, timer: setTimeout(() => { lp = null; openTeacher(); }, 3000) };
+  });
+  document.addEventListener("pointermove", e => { if (lp && Math.hypot(e.clientX - lp.x, e.clientY - lp.y) > 25) cancelLP(); });
+  ["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, cancelLP));
+  document.addEventListener("contextmenu", e => { if (lp) e.preventDefault(); });
+
+  /* top bar door buttons */
+  $("#doors").addEventListener("click", e => {
+    const b = e.target.closest("[data-go]");
+    if (b && !b.disabled) go(+b.dataset.go);
+  });
+
+  /* ---------- SVG pictures ---------- */
+  function towerSVG(size) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" aria-hidden="true">
+      <rect x="4" y="70" width="72" height="8" fill="#5d5a55"/>
+      <path d="M10 70V26h8v-8h7v8h8v-8h7v8h8v-8h7v8h8v44z" fill="#cfc4ad" stroke="#5a4a2e" stroke-width="2"/>
+      <path d="M33 70V54a7 7 0 0 1 14 0v16z" fill="#1f3561"/>
+      <rect x="17" y="36" width="6" height="10" rx="3" fill="#1f3561"/><rect x="57" y="36" width="6" height="10" rx="3" fill="#1f3561"/>
+      <path d="M40 18V4" stroke="#5a4a2e" stroke-width="2"/><path d="M40 4h14l-4 4 4 4H40z" fill="#7b1e22"/>
+    </svg>`;
+  }
+  function mapSVG(L) {
+    const tl = (lines, x, y) => lines.map((s, i) => `<text x="${x}" y="${y + i * 26 - (lines.length - 1) * 13}" class="bl">${esc(s)}</text>`).join("");
+    const desc = `Map of the Tower. North is at the top. A street goes from the cell in the south up to the ${L.gateNorth} gate in the north. A second street goes from the ${L.gateWest} gate in the west to the ${L.gateEast} gate in the east. The streets meet at a crossing. Buildings: north-west ${L.nw.join(" ")}, north-east ${L.ne.join(" ")}, south-west ${L.sw.join(" ")}, south-east ${L.se.join(" ")}.`;
+    return `<svg viewBox="0 0 680 530" role="img" aria-labelledby="mapTitle mapDesc" font-family="Segoe UI, Roboto, Arial, sans-serif">
+      <title id="mapTitle">Map of the Tower of London</title><desc id="mapDesc">${esc(desc)}</desc>
+      <style>.bl{font-size:23px;font-weight:700;fill:#2a1c0f;text-anchor:middle;dominant-baseline:middle}
+        .gl{font-size:22px;font-weight:800;fill:#f2d67e;text-anchor:middle;dominant-baseline:middle;letter-spacing:1px}</style>
+      <rect x="0" y="0" width="680" height="530" fill="#e9dfc6"/>
+      <!-- castle wall -->
+      <rect x="86" y="66" width="508" height="388" rx="10" fill="#b9ad94" stroke="#6d6250" stroke-width="10"/>
+      <!-- streets -->
+      <rect x="300" y="60" width="80" height="400" fill="#8f8a80"/>
+      <rect x="80" y="230" width="520" height="70" fill="#8f8a80"/>
+      <path d="M340 72V448M92 265H588" stroke="#f4efe2" stroke-width="4" stroke-dasharray="14 12"/>
+      <!-- buildings -->
+      <rect x="104" y="84" width="180" height="128" rx="8" fill="#c9a227" stroke="#6b4f0c" stroke-width="4"/>${tl(L.nw, 194, 148)}
+      <rect x="396" y="84" width="180" height="128" rx="8" fill="#d8c8a6" stroke="#6d6250" stroke-width="4"/>${tl(L.ne, 486, 148)}
+      <path d="M486 92v20M478 100h16" stroke="#7b1e22" stroke-width="4"/>
+      <rect x="104" y="316" width="180" height="122" rx="8" fill="#d8c8a6" stroke="#6d6250" stroke-width="4"/>${tl(L.sw, 194, 377)}
+      <rect x="396" y="316" width="180" height="122" rx="8" fill="#d8c8a6" stroke="#6d6250" stroke-width="4"/>${tl(L.se, 486, 377)}
+      <!-- gates -->
+      <rect x="288" y="10" width="104" height="52" rx="8" fill="#1f3561" stroke="#d4a72c" stroke-width="4"/><text x="340" y="37" class="gl">${esc(L.gateNorth)}</text>
+      <rect x="6" y="218" width="88" height="94" rx="8" fill="#1f3561" stroke="#d4a72c" stroke-width="4"/><text x="50" y="266" class="gl">${esc(L.gateWest)}</text>
+      <rect x="586" y="218" width="88" height="94" rx="8" fill="#1f3561" stroke="#d4a72c" stroke-width="4"/><text x="630" y="266" class="gl">${esc(L.gateEast)}</text>
+      <!-- cell -->
+      <rect x="282" y="456" width="116" height="66" rx="6" fill="#7b1e22" stroke="#4f1215" stroke-width="4"/>
+      <path d="M296 456v66M310 456v66M370 456v66M384 456v66" stroke="#4f1215" stroke-width="3"/>
+      <text x="340" y="491" class="gl" style="fill:#fff">${esc(L.cell)}</text>
+      <!-- start arrow -->
+      <path d="M340 446l-16 0 16-30 16 30z" fill="#d4a72c" stroke="#4f1215" stroke-width="3"/>
+      <text x="408" y="490"style="font-size:19px;font-weight:700;fill:#4f1215" dominant-baseline="middle">← ${esc(L.start)}</text>
+      <!-- compass -->
+      <g transform="translate(46 54)"><circle r="32" fill="#fff8e6" stroke="#1f3561" stroke-width="3"/>
+        <path d="M0 -24L9 6H-9z" fill="#7b1e22"/><path d="M0 24L9 6H-9z" fill="#1f3561"/>
+        <text y="-36" class="bl" style="font-size:22px" dy="-2">${esc(L.north)}</text></g>
+    </svg>`;
+  }
+
+  /* ---------- go! ---------- */
+  render();
+})();
+</script>
+</body>
+</html>
