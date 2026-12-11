@@ -1,0 +1,1734 @@
+{
+ "format": 1,
+ "id": "tower",
+ "theme": "fairytale",
+ "lang": "en-GB",
+ "title": "Locked in the Tower",
+ "subtitle": "An escape room in London",
+ "levels": {
+  "explorer": "Explorer",
+  "expert": "Expert"
+ },
+ "hintPenaltySeconds": 60,
+ "hintSender": "ruby",
+ "backgroundFocus": {
+  "bg-finish.webp": "72% 50%",
+  "bg-ravens.webp": "40% 50%"
+ },
+ "characters": {
+  "ty": {
+   "name": "Ty",
+   "image": "char-ty.webp"
+  },
+  "karam": {
+   "name": "Karam",
+   "image": "char-karam.webp"
+  },
+  "ruby": {
+   "name": "Ruby",
+   "image": "char-ruby.webp",
+   "role": "chat"
+  },
+  "lily": {
+   "name": "Lily",
+   "image": "char-lily.webp",
+   "role": "chat"
+  },
+  "ryan": {
+   "name": "Ryan",
+   "image": "char-ryan.webp"
+  },
+  "ghost": {
+   "name": "The friendly ghost",
+   "emoji": "👻"
+  },
+  "guide": {
+   "name": "The guide",
+   "emoji": "🎩"
+  }
+ },
+ "glossary": {
+  "lantern": {
+   "emoji": "🏮",
+   "en": "a light that you can carry"
+  },
+  "ceremony": {
+   "emoji": "🎺",
+   "en": "a special event with old traditions"
+  },
+  "yeoman warders": {
+   "emoji": "💂",
+   "en": "the guards of the Tower of London. People also call them *Beefeaters*."
+  },
+  "william the conqueror": {
+   "emoji": "👑",
+   "en": "a king of England more than 900 years ago"
+  },
+  "object": {
+   "emoji": "🏺",
+   "en": "a thing"
+  },
+  "objects": {
+   "emoji": "🏺",
+   "en": "things"
+  },
+  "sceptre": {
+   "emoji": "🪄",
+   "en": "a long gold stick. A king or queen holds it."
+  },
+  "sceptres": {
+   "emoji": "🪄",
+   "en": "long gold sticks. A king or queen holds them."
+  },
+  "diamond": {
+   "emoji": "💎",
+   "en": "a very hard, very expensive stone. It shines."
+  },
+  "diamonds": {
+   "emoji": "💎",
+   "en": "very hard, very expensive stones. They shine."
+  },
+  "parliament": {
+   "emoji": "🏛️",
+   "en": "the place where people make the laws (rules) of the country"
+  },
+  "moving walkway": {
+   "emoji": "🛗",
+   "en": "a floor that moves. You stand on it and it takes you along."
+  },
+  "guards": {
+   "emoji": "💂",
+   "en": "people who watch a place or things so that nothing bad happens"
+  },
+  "chain": {
+   "emoji": "⛓️",
+   "en": "a long line of small metal rings"
+  },
+  "feather": {
+   "emoji": "🪶",
+   "en": "Birds have got lots of them on their body."
+  },
+  "ravenmaster": {
+   "emoji": "🐦‍⬛",
+   "en": "the man or woman who looks after the ravens at the Tower"
+  },
+  "fog": {
+   "emoji": "🌫️",
+   "en": "a thin grey cloud near the ground or the water"
+  }
+ },
+ "start": {
+  "background": "bg-start.webp",
+  "howToPlay": [
+   "Help Ty and Karam get out of the Tower.",
+   "Solve the puzzles in each place. Then you get an object and a letter for the secret code.",
+   "Need help? Ask Ruby. But every hint costs **one minute**!",
+   "You can try again and again."
+  ]
+ },
+ "intro": {
+  "background": "bg-start.webp",
+  "lines": [
+   {
+    "who": "narrator",
+    "text": "It's a cold evening in London. Ty, Karam, Ruby, Lily and Ryan are on a guided tour of the Tower of London."
+   },
+   {
+    "who": "guide",
+    "text": "This is the end of our tour. Please follow me to the gate!"
+   },
+   {
+    "who": "narrator",
+    "text": "But Ty and Karam don't listen. They're taking photos of a big black raven."
+   },
+   {
+    "who": "narrator",
+    "text": "Suddenly it's very quiet. The others are gone. Then – BANG! – the big gate is closed.",
+    "sfx": "gate"
+   },
+   {
+    "who": "ty",
+    "text": "Oh no! We're locked in!"
+   },
+   {
+    "who": "karam",
+    "text": "And it's getting dark. People say the Tower is haunted …"
+   },
+   {
+    "who": "ruby",
+    "text": "Ty! Karam! Where are you? Lily and I are outside at the gate."
+   },
+   {
+    "who": "ruby",
+    "text": "The [Yeoman Warders] lock the gates every night. You must find a way out before midnight!"
+   },
+   {
+    "who": "lily",
+    "text": "Did you know? Every night at about ten o'clock, the [Yeoman Warders] lock the Tower. It's called the [Ceremony] of the Keys. They do it every night – for about 700 years!"
+   },
+   {
+    "who": "ruby",
+    "text": "And where's Ryan? He isn't with us. Is he with you?"
+   },
+   {
+    "who": "ty",
+    "text": "No … Ryan isn't here."
+   },
+   {
+    "who": "karam",
+    "text": "Look, I've got an old map of the Tower. Let's go!"
+   }
+  ]
+ },
+ "map": {
+  "image": "map-tower.webp",
+  "title": "Karam's map of the Tower",
+  "alt": "Map of the Tower of London"
+ },
+ "locations": [
+  {
+   "id": "traitors-gate",
+   "name": "Traitors' Gate",
+   "mapPos": {
+    "x": 54,
+    "y": 82
+   },
+   "background": "bg-traitors-gate.webp",
+   "steps": [
+    {
+     "scene": [
+      {
+       "who": "karam",
+       "text": "This is Traitors' Gate. It's a gate in the water."
+      },
+      {
+       "who": "lily",
+       "text": "Long ago, boats came from the River Thames through this gate. Some of the passengers were prisoners!"
+      },
+      {
+       "who": "ty",
+       "text": "Spooky! There's [fog] on the water …"
+      },
+      {
+       "who": "ruby",
+       "text": "Look around. Maybe you can find something that helps you."
+      }
+     ]
+    },
+    {
+     "puzzle": {
+      "id": "tg-a",
+      "type": "gap-fill",
+      "title": "Where is everybody?",
+      "prompt": {
+       "explorer": "Fill in the gaps. Use the words in the box. One word is not needed.",
+       "expert": "Fill in the right prepositions."
+      },
+      "wordBox": {
+       "explorer": [
+        "across",
+        "at",
+        "in",
+        "on",
+        "opposite",
+        "under"
+       ]
+      },
+      "lines": {
+       "explorer": [
+        "Ty and Karam are standing {1} Traitors' Gate.",
+        "The old gate is {2} the water.",
+        "A raven is sitting {3} the tower on the right.",
+        "*Ruby:* Lily and I are {4} the main gate.",
+        "*Lily:* Tower Bridge goes {5} the river."
+       ],
+       "expert": [
+        "Ty and Karam are standing {1} Traitors' Gate.",
+        "The old gate is {2} the water.",
+        "A raven is sitting {3} the tower on the right.",
+        "The [lantern] is {4} the wall, {5} the gate.",
+        "*Ruby:* Lily and I are {6} the main gate. Later we're going to wait {7} a café.",
+        "*Lily:* Tower Bridge goes {8} the river."
+       ]
+      },
+      "gaps": {
+       "explorer": {
+        "1": [
+         "1ohcqnp4od1"
+        ],
+        "2": [
+         "ez20myw9sw"
+        ],
+        "3": [
+         "9m1ha6asab"
+        ],
+        "4": [
+         "211d352nasm"
+        ],
+        "5": [
+         "ksx3sq3850"
+        ]
+       },
+       "expert": {
+        "1": [
+         "1ohcqnp4od1"
+        ],
+        "2": [
+         "ez20myw9sw"
+        ],
+        "3": [
+         "9m1ha6asab"
+        ],
+        "4": [
+         "jgs90lag6g"
+        ],
+        "5": [
+         "13p4fc35tjm",
+         "qhk5vctzy3",
+         "elcmchq6i5"
+        ],
+        "6": [
+         "165aglj709f"
+        ],
+        "7": [
+         "1xlg4fbfnqq"
+        ],
+        "8": [
+         "1z2hbfnmrl4",
+         "p1qrivpzyc"
+        ]
+       }
+      },
+      "hints": {
+       "explorer": [
+        "~==gLyV2dvRHIlhGdg81XfBycnQXagwicld3b0BSZoRHIq4WaqACdv5GIzdCdJByPuVmdhJHIlhGdgMXagUmclh2Vg4SZyVHdjlGcgUGa0BCdhByav9GT",
+        "~==QI1ACZuFGI0ACLzASeyRHI39mTg4ibpBiMgMJgiDSZ0l2cvBHcvBSM"
+       ],
+       "expert": [
+        "~==gLvRHI0hXZuBCLlRXaz9Gcw9GIskCeygCIu9GIskCeygCIulGIsQXYgwycz9mcjFGI6QWZl5GI19WW",
+        "~=ECOgQmbhByNgwiNgc3bOBiLvRHI0hXZuBSNgwibvBCNgwibvByMgwibpBiMgwSZ0l2cvBHcvBSM"
+       ]
+      }
+     }
+    },
+    {
+     "puzzle": {
+      "id": "tg-b",
+      "type": "hotspot",
+      "title": "Find the key",
+      "promptBy": "karam",
+      "prompt": "I've got an old note. It says where the key is. Tap the right place in the picture!",
+      "image": "bg-traitors-gate.webp",
+      "alt": "Traitors' Gate at night",
+      "note": {
+       "explorer": "📜 *The key isn't in the water. It's on the wall, under the [lantern].*",
+       "expert": "📜 *The key isn't in the water and it isn't on the tower with the bird. Find the light next to the gate. The key is under it.*"
+      },
+      "targets": [
+       {
+        "id": "wall",
+        "label": "wall",
+        "x": 46,
+        "y": 47,
+        "w": 11,
+        "h": 18,
+        "feedback": ""
+       },
+       {
+        "id": "lantern",
+        "label": "lantern",
+        "x": 48,
+        "y": 30,
+        "w": 7,
+        "h": 16,
+        "feedback": "That's the lantern. Look under it!"
+       },
+       {
+        "id": "raven",
+        "label": "raven",
+        "x": 71,
+        "y": 7,
+        "w": 8,
+        "h": 13,
+        "feedback": "That's a raven. No key there!"
+       },
+       {
+        "id": "gate",
+        "label": "gate",
+        "x": 24,
+        "y": 25,
+        "w": 19,
+        "h": 40,
+        "feedback": "The gate is closed. No key here."
+       },
+       {
+        "id": "water",
+        "label": "water",
+        "x": 0,
+        "y": 70,
+        "w": 100,
+        "h": 30,
+        "feedback": "Brrr, the water is cold. No key!"
+       },
+       {
+        "id": "tower",
+        "label": "tower on the right",
+        "x": 65,
+        "y": 20,
+        "w": 17,
+        "h": 45,
+        "feedback": "Just old stones. No key here."
+       },
+       {
+        "id": "lefttower",
+        "label": "tower on the left",
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 60,
+        "feedback": "Just old stones. No key here."
+       }
+      ],
+      "hints": [
+       "~=4CdzJXamBibyVGduFGbgUGa0BCZulmR",
+       "~=4ibyVGduFGbgUGa0BiclRmb1BCbsF2dgUGa0BCchRHI39mT"
+      ],
+      "check": "jupn9klzim"
+     }
+    },
+    {
+     "puzzle": {
+      "id": "tg-c",
+      "type": "multiple-choice",
+      "levels": [
+       "expert"
+      ],
+      "title": "Karam's wet map",
+      "promptBy": "karam",
+      "prompt": "Oh no, my map is wet! Which sentence is right?",
+      "questions": [
+       {
+        "text": "Traitors' Gate is …",
+        "options": [
+         "next to the river.",
+         "in the White Tower.",
+         "opposite Big Ben."
+        ],
+        "check": "1f559ezh2lb"
+       },
+       {
+        "text": "The raven is …",
+        "options": [
+         "in the water.",
+         "on the tower.",
+         "under the gate."
+        ],
+        "check": "1lb0wf019dq"
+       },
+       {
+        "text": "Ruby and Lily are …",
+        "options": [
+         "in the Tower.",
+         "at the main gate.",
+         "on Tower Bridge."
+        ],
+        "check": "1et5oucpu0o"
+       }
+      ],
+      "hints": [
+       "~u4WahdWYgMXZnF2czVWbgM3J5JWdSBCZhVmU",
+       "~uMXZtFGaUBiclZXaSBSZoRHIvRHI0hXZuBycpBicld3bUBSZoRHITCo4gkSYgMXagEDIyVmYtVnT"
+      ]
+     }
+    },
+    {
+     "reward": {
+      "item": "item-1.webp",
+      "name": "an old key",
+      "codePart": "~==wU",
+      "text": "It was behind a stone in the wall. There's a letter on it!"
+     }
+    },
+    {
+     "scene": [
+      {
+       "who": "ruby",
+       "text": "Great! Keep the key. Now go to the White Tower!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "white-tower",
+   "name": "White Tower",
+   "mapPos": {
+    "x": 54,
+    "y": 27
+   },
+   "background": "bg-white-tower.webp",
+   "steps": [
+    {
+     "scene": [
+      {
+       "who": "karam",
+       "text": "Wow! That's the White Tower. It's the oldest part of the Tower of London."
+      },
+      {
+       "who": "lily",
+       "text": "It's more than 900 years old! [William the Conqueror] built it. The door is high up – you go up wooden stairs."
+      },
+      {
+       "who": "ty",
+       "text": "Oh no – my [lantern] is going out! It's so dark!"
+      },
+      {
+       "who": "lily",
+       "text": "I've got a fact card for you. It's about four famous buildings in London."
+      }
+     ]
+    },
+    {
+     "puzzle": {
+      "id": "wt-a",
+      "type": "gap-fill",
+      "title": "Lily's fact card",
+      "promptBy": "lily",
+      "prompt": "**My fact card:** The White Tower – about 27 m – built about 1080 · Big Ben (the tower) – 96 m – 1859 · Tower Bridge – 65 m – 1894 · The Shard – about 310 m – 2012",
+      "wordBox": {
+       "explorer": [
+        "older",
+        "oldest",
+        "taller",
+        "tallest",
+        "than",
+        "as",
+        "newest"
+       ]
+      },
+      "lines": {
+       "explorer": [
+        "Tower Bridge is {1} than the White Tower.",
+        "The Shard is the {2} building on the card.",
+        "The White Tower is {3} than Big Ben.",
+        "The White Tower is the {4} building on the card.",
+        "Big Ben is taller {5} Tower Bridge.",
+        "The White Tower is not as tall {6} Tower Bridge.",
+        "The Shard is the {7} building on the card."
+       ],
+       "expert": [
+        "Tower Bridge is (tall) {1} than the White Tower.",
+        "The Shard is (tall) {2} building on the card.",
+        "The White Tower is (old) {3} than Big Ben.",
+        "Big Ben is not {4} tall {5} the Shard.",
+        "*Ty:* The view from the Shard is (good) {6} than the view from here.",
+        "*Karam:* But this tower is (interesting) {7} than a skyscraper!",
+        "*Ty:* At night, it's (spooky) {8} place in London!"
+       ]
+      },
+      "widths": {
+       "2": 11,
+       "7": 16,
+       "8": 13
+      },
+      "gaps": {
+       "explorer": {
+        "1": [
+         "ryqhqrfv9i"
+        ],
+        "2": [
+         "1y9xqxut2v9"
+        ],
+        "3": [
+         "oeh1ds91x9"
+        ],
+        "4": [
+         "2c1xdfxbc6s"
+        ],
+        "5": [
+         "v4j3zo1hme"
+        ],
+        "6": [
+         "15utfwbsv22"
+        ],
+        "7": [
+         "1ehdvzejuoj"
+        ]
+       },
+       "expert": {
+        "1": [
+         "ryqhqrfv9i"
+        ],
+        "2": [
+         "1m1gfqv82by",
+         "1y9xqxut2v9"
+        ],
+        "3": [
+         "oeh1ds91x9"
+        ],
+        "4": [
+         "czysm9lftz"
+        ],
+        "5": [
+         "x4t3yiv53i"
+        ],
+        "6": [
+         "1pu1p69keqc"
+        ],
+        "7": [
+         "1g3vcpwuqx7"
+        ],
+        "8": [
+         "232s77dxz8s",
+         "gtj5gv9nzn"
+        ]
+       }
+      },
+      "hints": {
+       "explorer": [
+        "~uoCdzVWLgYKgiDSZoRnKgU2c1BiOzdmbphGdgwGbBBiLq4WYoRnKgsCIqIXZtoCIlNXdgozcn5WaoRHIvdHV",
+        "~==QI0NXZyBSZoRHI39mTg4iclRGbvByMgwCdzVGbsFGdgIDIsIXZsxWY0BSM"
+       ],
+       "expert": [
+        "~hQ3clJGISao4gIXZ0RXZiBikGKOIk92bnBiL0N3btByLgUmcv1GI6MHZy92dgcmbvxEIukCdzVWar92bwNHISao4gIXZpt2bvB3cgIphiDSer92bwNHKgQ3cl1CIvAicl1CI6MHZy92dgQncvh2U",
+        "~=4ychBipAKOIzFGI6UDIk5WYgQDIsIXZkx2bgMDIsQ3clxGbhRHIlhGdgIDIsIXZsxWY0BSM"
+       ]
+      }
+     }
+    },
+    {
+     "puzzle": {
+      "id": "wt-b",
+      "type": "ordering",
+      "title": "Up the stairs",
+      "promptBy": "lily",
+      "prompt": {
+       "explorer": "Put the buildings in order: from the **shortest** to the **tallest**. Tap the cards.",
+       "expert": "Put the buildings in order: from the **oldest** to the **newest**. Tap the cards."
+      },
+      "help": "**Fact card:** White Tower – 27 m – about 1080 · Big Ben – 96 m – 1859 · Tower Bridge – 65 m – 1894 · The Shard – 310 m – 2012",
+      "labels": {
+       "explorer": [
+        "shortest",
+        "tallest"
+       ],
+       "expert": [
+        "oldest",
+        "newest"
+       ]
+      },
+      "hints": {
+       "explorer": [
+        "~==gLulWYnFGIkJXYjBCdjFmZgM3J5xWaMBCdhByav9GT",
+        "~==gL0NXYsBycpBCZyFGaTBSZoRFIuIXZ39GVgUGdph2VgUGa0BCa0l2dgQnchR3U"
+       ],
+       "expert": [
+        "~==gLulWYnFGIkJXYjBCdjFmZgM3J5xWaMBCdhByav9GT",
+        "~uU2ZklmcCBicld3bUBibhhGdgIXZkx2bgMXag4WZCByZpJEIuIXZ39GVgUGdph2VgUGa0BCa0l2dgQnchR3U"
+       ]
+      },
+      "items": {
+       "explorer": [
+        "Big Ben",
+        "The Shard",
+        "The White Tower",
+        "Tower Bridge"
+       ],
+       "expert": [
+        "Big Ben",
+        "The Shard",
+        "The White Tower",
+        "Tower Bridge"
+       ]
+      },
+      "check": {
+       "explorer": [
+        "2eufakke57k",
+        "18hghjzq868",
+        "1sucxhyo3nq",
+        "lthlxarvg1"
+       ],
+       "expert": [
+        "2eufakke57k",
+        "15aiej9qbrn",
+        "modzfb20ru",
+        "lthlxarvg1"
+       ]
+      }
+     }
+    },
+    {
+     "puzzle": {
+      "id": "wt-c",
+      "type": "ordering",
+      "levels": [
+       "expert"
+      ],
+      "layout": "words",
+      "title": "A broken sign",
+      "promptBy": "karam",
+      "prompt": "There's an old sign on the stairs, but it's broken. Put the words in the right order.",
+      "hints": [
+       "~qYKgiDicld3bUBSZ0lGaXBSZoRlKgoDa0l2dgQnchR3U",
+       "~mCo4gQ3clRGbvBSZoRHIzlGIyV2dvRFIlRXaodFIlhGV"
+      ],
+      "items": [
+       "The",
+       "Tower of London.",
+       "White Tower",
+       "is",
+       "of",
+       "oldest",
+       "part",
+       "the",
+       "the"
+      ],
+      "check": [
+       "p302r5atwl",
+       "1k1nnszxrkf",
+       "1osvq5sqy5g",
+       "2sh9ypru5c",
+       "18sillks107",
+       "1qyiaq043ko",
+       "87bqse6ajn",
+       "1mwl9ljco69",
+       "sawg6369ca"
+      ]
+     }
+    },
+    {
+     "reward": {
+      "item": "item-2.webp",
+      "name": "an old lantern",
+      "codePart": "~==AT",
+      "text": "It was on the wooden stairs. Now you've got light again!"
+     }
+    },
+    {
+     "scene": [
+      {
+       "who": "ty",
+       "text": "Light! Brilliant!"
+      },
+      {
+       "who": "ruby",
+       "text": "Go to the Jewel House next. Lily has got a text for you."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jewel-house",
+   "name": "Jewel House",
+   "mapPos": {
+    "x": 31,
+    "y": 17
+   },
+   "background": "bg-jewel-house.webp",
+   "steps": [
+    {
+     "scene": [
+      {
+       "who": "karam",
+       "text": "Look at all the gold! These are the Crown Jewels."
+      },
+      {
+       "who": "ty",
+       "text": "There's a glass box with a lock. It's got four numbers."
+      },
+      {
+       "who": "lily",
+       "text": "I found a text about the Crown Jewels. Read it – it can help you!"
+      }
+     ]
+    },
+    {
+     "puzzle": {
+      "id": "jh-a",
+      "type": "reading",
+      "title": "Lily's text",
+      "prompt": {
+       "explorer": "Read Lily's text. Then answer the questions.",
+       "expert": "Read Lily's text. Is it true, false or not in the text?"
+      },
+      "article": {
+       "title": "The Crown Jewels",
+       "text": {
+        "explorer": "The Crown Jewels are in the Jewel House at the Tower of London. There are more than 100 [objects]: crowns, [sceptres] and other beautiful things.\n\nThe most famous crown is St Edward's Crown. It's from 1661. It is very heavy – more than two kilos! The King wears it only on one day: the day he becomes King.\n\nThe Imperial State Crown is from 1937. It has got 2,868 [diamonds]!\n\nVisitors can look at the jewels every day. But at night, [guards] watch them.",
+        "expert": "The Crown Jewels are in the Jewel House at the Tower of London. There are more than 100 [objects]: crowns, [sceptres] and other beautiful things.\n\nThe most famous crown is St Edward's Crown. It's from 1661. It is very heavy – more than two kilos! The King wears it only on one day: the day he becomes King. King Charles III wore St Edward's Crown in 2023, when he became King.\n\nThe Imperial State Crown is from 1937. It has got 2,868 [diamonds]! The King wears it every year when he opens [Parliament]. One [sceptre] has got one of the biggest [diamonds] in the world in it.\n\nVisitors can look at the jewels every day. There is a [moving walkway] in front of the jewels, so people don't stand there too long. At night, [guards] watch them."
+       }
+      },
+      "questions": {
+       "explorer": [
+        {
+         "text": "Where are the Crown Jewels?",
+         "options": [
+          "in the White Tower",
+          "in the Jewel House",
+          "at Traitors' Gate"
+         ],
+         "check": "1qeq7kg0ik8"
+        },
+        {
+         "text": "How many objects are there?",
+         "options": [
+          "10",
+          "50",
+          "more than 100"
+         ],
+         "check": "j35mojf2z0"
+        },
+        {
+         "text": "When does the King wear St Edward's Crown?",
+         "options": [
+          "every day",
+          "at Christmas",
+          "on the day he becomes King"
+         ],
+         "check": "1qsg0htt0lq"
+        },
+        {
+         "text": "Which crown has got 2,868 diamonds?",
+         "options": [
+          "St Edward's Crown",
+          "the Imperial State Crown"
+         ],
+         "check": "93q1gg7nrn"
+        }
+       ],
+       "expert": [
+        {
+         "text": "The Crown Jewels are in the White Tower.",
+         "options": [
+          "true",
+          "false",
+          "not in the text"
+         ],
+         "check": "110uhk3uixp"
+        },
+        {
+         "text": "St Edward's Crown is heavier than two kilos.",
+         "options": [
+          "true",
+          "false",
+          "not in the text"
+         ],
+         "check": "1za4q71z6oi"
+        },
+        {
+         "text": "The Imperial State Crown is older than St Edward's Crown.",
+         "options": [
+          "true",
+          "false",
+          "not in the text"
+         ],
+         "check": "1kcceqkcj6i"
+        },
+        {
+         "text": "The King wears St Edward's Crown every year.",
+         "options": [
+          "true",
+          "false",
+          "not in the text"
+         ],
+         "check": "8ro8wxbdeo"
+        },
+        {
+         "text": "How many diamonds has the Imperial State Crown got? (Write the number.)",
+         "check": [
+          "1hvwobr6rme",
+          "1tnhl04zv0q",
+          "26p1j2x9mzd",
+          "7hha8vn8mx"
+         ]
+        }
+       ]
+      },
+      "hints": {
+       "explorer": [
+        "~=4Cd4VGdgUGa0BychBiclRmcvBSZtF2cgUGa0BibpBSZyFGIzJXZ3NnbhBSZoRFIukHb39GbzBibpF2ZhBCd4VGdgUGa0BCZhVmU",
+        "~==QI0ACZuFGIzAydv5EIuMGIyACLiBSM"
+       ],
+       "expert": [
+        "~=4Cd4VGdgUGa0BychBiclRmcvBSZtF2cgUGa0BibpBSZyFGIzJXZ3NnbhBSZoRFIukHb39GbzBibpF2ZhBCd4VGdgUGa0BCZhVmU",
+        "~=ESNgQmbhBCNgwyMgc3bOBiLlVnc0BiMgwSZzxWYmBSM"
+       ]
+      }
+     }
+    },
+    {
+     "puzzle": {
+      "id": "jh-b",
+      "type": "code-lock",
+      "kind": "digits",
+      "length": 4,
+      "title": "The glass box",
+      "promptBy": "ty",
+      "prompt": {
+       "explorer": "The lock has got four numbers. The code is the year of the **most famous crown**.",
+       "expert": "The lock has got four numbers. The code is the year of the crown that the King wears **only once**."
+      },
+      "hints": [
+       "~==gL0hXZ0BycnkHbpxEIulGIyFWZ5BSYgI3bmByav9GT",
+       "~==wPt9mcmBCdpBycpBiblh2Vg4ib39mcDBycnQmchdHZFBCdTBycnQXS"
+      ],
+      "check": "2d1jcn34vqy"
+     }
+    },
+    {
+     "puzzle": {
+      "id": "jh-c",
+      "type": "gap-fill",
+      "levels": [
+       "expert"
+      ],
+      "title": "Ty's message to Ruby",
+      "promptBy": "ty",
+      "prompt": "Help me with my message to Ruby. Use the words in brackets.",
+      "text": "We're in the Jewel House. The crowns are (beautiful) {1} than in my book! St Edward's Crown is (heavy) {2} than the other crown. But my backpack is (heavy) {3} thing here! 😄",
+      "widths": {
+       "1": 16,
+       "3": 13
+      },
+      "gaps": {
+       "1": [
+        "1xjh5ckuca8"
+       ],
+       "2": [
+        "1dz1kbkycze"
+       ],
+       "3": [
+        "pcta2cox76"
+       ]
+      },
+      "hints": [
+       "~=4SKpBikGKOI5hCIyVWa2FWZoBikGKOI5ZXYlhGIuAipAKOIlJ3btBikGKOIkJ3b3ByZu9GbgEGIzlGIsVnZpRXdhVmY",
+       "~=EiK0NXZtYKgiDSZoRnKg8zMgQmbBBiLyVWa2FWZoBiMgwCb1ZWa0VXYlJGIlJ3btBSM"
+      ]
+     }
+    },
+    {
+     "reward": {
+      "item": "item-3.webp",
+      "name": "a little gold crown",
+      "codePart": "~==QQ",
+      "text": "The glass box opens. Inside there's a little gold crown on a [chain]. On the back there's a letter!"
+     }
+    },
+    {
+     "scene": [
+      {
+       "who": "karam",
+       "text": "We're not going to take the real crown – just this one!"
+      },
+      {
+       "who": "ruby",
+       "text": "Ha ha. Now go to the Bloody Tower. Be careful – people say it's haunted!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bloody-tower",
+   "name": "Bloody Tower",
+   "mapPos": {
+    "x": 41,
+    "y": 46
+   },
+   "background": "bg-bloody-tower.webp",
+   "steps": [
+    {
+     "scene": [
+      {
+       "who": "ty",
+       "text": "It's so dark in here … What was that noise?"
+      },
+      {
+       "who": "ghost",
+       "text": "Boooo! Don't be scared. I'm the friendliest ghost in the Tower!",
+       "sfx": "boo"
+      },
+      {
+       "who": "lily",
+       "text": "The Tower was a prison for a long time. A famous prisoner, Sir Walter Raleigh, lived in this tower for 13 years."
+      },
+      {
+       "who": "ghost",
+       "text": "I've got some words for you. Can you match them?"
+      }
+     ]
+    },
+    {
+     "puzzle": {
+      "id": "bt-a",
+      "type": "matching",
+      "title": "The ghost's words",
+      "promptBy": "ghost",
+      "prompt": "Match the words and the meanings. Then I'm going to help you!",
+      "leftTitle": "word",
+      "rightTitle": "meaning",
+      "pairs": {
+       "explorer": [
+        "wp082t2ep6",
+        "1e8vgv6xiiw",
+        "amh44jsm33",
+        "fddkoqvxx",
+        "7v0lpr2qsp",
+        "9wcs6cw8la"
+       ],
+       "expert": [
+        "xsubrs3ooz",
+        "wu8iprh34u",
+        "f6ifjlue6n",
+        "amh44jsm33",
+        "l9qg5n9ras",
+        "14ot08x8ih6",
+        "dgmjg90br9",
+        "uatpsd2khr"
+       ]
+      },
+      "hints": {
+       "explorer": [
+        "~mCo4gcmbptGIs4WZ2FmcgozckJ3b3BSezFWZgUGa0BCa0l2dgQnchR3U",
+        "~==gLkJXaiByajFGbiByZpJGITCo4g4WZ2FmcgwyZulGa0BSer92bwNHIlRXaodHITCo4gQ3cvh2Z"
+       ],
+       "expert": [
+        "~=YKgiDSZsR3chNGIsQHanlmbgozckJ3b3BSezFWZgUGa0BCa0l2dgQnchR3U",
+        "~ucmbpRGbpVnYgQGbvByZpJGITCo4gUGb0NXYjBCLn5WarBSYgY2bg42bzBykAKOIlNmbpJHc"
+       ]
+      },
+      "left": {
+       "explorer": [
+        "ghost",
+        "prison",
+        "dungeon",
+        "king",
+        "raven",
+        "rat"
+       ],
+       "expert": [
+        "prisoner",
+        "haunted",
+        "spooky",
+        "dungeon",
+        "prince",
+        "queen",
+        "night",
+        "castle"
+       ]
+      },
+      "right": {
+       "explorer": [
+        "a big black bird",
+        "a building for people who did something bad",
+        "a dark room under a castle",
+        "a man with a crown – the head of the country",
+        "a small grey animal with a long tail",
+        "a white spooky thing – people say you can see it at night"
+       ],
+       "expert": [
+        "a big old building with high walls and towers",
+        "a dark room under a castle",
+        "a person in a prison",
+        "a place with ghosts is …",
+        "a woman with a crown – the head of the country, or the wife of a king",
+        "strange and a little bit scary",
+        "the son of a king or a queen",
+        "the time when it's dark"
+       ]
+      }
+     }
+    },
+    {
+     "puzzle": {
+      "id": "bt-b",
+      "type": "hotspot",
+      "title": "Something red",
+      "promptBy": "ghost",
+      "prompt": "Thank you! Now listen …",
+      "image": "bg-bloody-tower.webp",
+      "alt": "A room in the Bloody Tower",
+      "note": {
+       "explorer": "👻 *I saw something red. It isn't on the bed. It isn't under the window. It's in the big old box next to the candle.*",
+       "expert": "👻 *Something red is hidden in this room. It isn't near the bird, and it isn't on the stairs. Look in the thing next to the light.*"
+      },
+      "targets": [
+       {
+        "id": "chest",
+        "label": "big old box",
+        "x": 73,
+        "y": 57,
+        "w": 17,
+        "h": 23,
+        "feedback": ""
+       },
+       {
+        "id": "candle",
+        "label": "candle",
+        "x": 90,
+        "y": 52,
+        "w": 8,
+        "h": 33,
+        "feedback": "That's the candle. Look next to it!"
+       },
+       {
+        "id": "ghost",
+        "label": "ghost",
+        "x": 81,
+        "y": 2,
+        "w": 13,
+        "h": 23,
+        "feedback": "Hey, that's me! Keep looking!"
+       },
+       {
+        "id": "window",
+        "label": "window with a raven",
+        "x": 13,
+        "y": 4,
+        "w": 13,
+        "h": 38,
+        "feedback": "A raven at the window. Nothing red here."
+       },
+       {
+        "id": "bed",
+        "label": "bed",
+        "x": 0,
+        "y": 44,
+        "w": 37,
+        "h": 50,
+        "feedback": "Just an old bed. Nothing red here."
+       },
+       {
+        "id": "door",
+        "label": "door",
+        "x": 42,
+        "y": 23,
+        "w": 13,
+        "h": 45,
+        "feedback": "The door is locked. Nothing red here."
+       },
+       {
+        "id": "stairs",
+        "label": "stairs",
+        "x": 64,
+        "y": 28,
+        "w": 14,
+        "h": 29,
+        "feedback": "Just old stairs. Nothing red here."
+       }
+      ],
+      "hints": [
+       "~==gLlxGZuF2YgUGa0BCZulmR",
+       "~uUGbk5WYjBSZoRHIvRHI0hXZuBCevJGIkx2bgcWaiBSZoRHIwFGV"
+      ],
+      "check": "26ojf4d1dm7"
+     }
+    },
+    {
+     "puzzle": {
+      "id": "bt-c",
+      "type": "gap-fill",
+      "levels": [
+       "expert"
+      ],
+      "title": "A spooky story",
+      "promptBy": "ghost",
+      "prompt": "Can you finish my story? Use the words in the box.",
+      "wordBox": [
+       "haunted",
+       "prisoner",
+       "dark",
+       "night",
+       "ghost",
+       "spooky"
+      ],
+      "text": "People say the Bloody Tower is {1}. At {2} it is very {3} in here. Long ago, a famous {4} lived in this room. Some visitors say they saw a {5} at the window. Brrr – that's {6}!",
+      "gaps": {
+       "1": [
+        "11oyxz5utqv"
+       ],
+       "2": [
+        "227taclkkrb"
+       ],
+       "3": [
+        "24zuv9fdrfa"
+       ],
+       "4": [
+        "1mtu3aennyh"
+       ],
+       "5": [
+        "1d8i7abr0rf"
+       ],
+       "6": [
+        "9nta46dtqx"
+       ]
+      },
+      "hints": [
+       "~=YKgiDycpByc0N3bodGIoRXa3BSZjFGbwBSQ",
+       "~usmchRGIzACL0h2Zp5GIyACLkVGduVXYoBSM"
+      ]
+     }
+    },
+    {
+     "reward": {
+      "item": "item-4.webp",
+      "name": "Ryan's red hat",
+      "codePart": "~==AV",
+      "text": "In the big old box there's a red hat. There's a letter on it!"
+     }
+    },
+    {
+     "scene": [
+      {
+       "who": "ty",
+       "text": "That's Ryan's hat!",
+       "image": "item-4.webp"
+      },
+      {
+       "who": "karam",
+       "text": "Where is he? Maybe a ghost has got him!"
+      },
+      {
+       "who": "ghost",
+       "text": "Not me!"
+      },
+      {
+       "who": "ruby",
+       "text": "Don't be silly – ghosts aren't real. … I think. Go to the ravens now!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ravens",
+   "name": "Ravens' Lodgings",
+   "mapPos": {
+    "x": 79,
+    "y": 50
+   },
+   "background": "bg-ravens.webp",
+   "steps": [
+    {
+     "scene": [
+      {
+       "who": "karam",
+       "text": "Look at all the ravens!"
+      },
+      {
+       "who": "lily",
+       "text": "The Tower always has at least six ravens. An old story says: if the ravens leave the Tower, the Tower is going to fall down – and the country is going to have big problems!"
+      },
+      {
+       "who": "lily",
+       "text": "Long ago the Tower had a zoo – with lions and even a bear! In 1835 the animals went to London Zoo."
+      },
+      {
+       "who": "ty",
+       "text": "Look, there's a headset on the grass! It's from the guided tour. Let's listen!"
+      }
+     ]
+    },
+    {
+     "puzzle": {
+      "id": "rv-a",
+      "type": "listening",
+      "title": "The Ravenmaster's message",
+      "promptBy": "ty",
+      "prompt": "Listen to the message on the headset. Then answer the questions.",
+      "intro": "You can listen again and again. Tap 🐢 **Slower** for a slower voice.",
+      "lang": "en-GB",
+      "script": {
+       "explorer": "~==QIllnYk92bHBiLlRXazJWZ3Bic19GIy9mZgMnblZXYyBSZoRHIm9GIz9GdvhGcgU2ahRHIvRHIn5WavdGItdSSgcmbp5WZ2VGIlhGdg4WSg4SYuVHTgUmYg8Gdgcmbp92ZgMXagUWbh5GIyVGagQmbhByZuV3b5BSeyVmdgM3Jlh2Ug4SZ2lmcyFGIvRHIn5WavdGIzlGIuVmdhJHI3VmbgEGIu92buJXZ0ZWYgUGa0BibJBiLzV2c19GagIXalhGdg4WYlx2Yg8Gdgcmbp92Zg02JJBiblhGVg4ycuVmdhJHIlhGdgQWZlZGIvRHIn5WavdGItdSSgcmbp5mcv1GIlhGdg4WSg4SehRGI5NXdiBSYgUmYg8Gdgcmbp92ZgMXagc3byJ3bt9GVg4icld3bUBSZoRHI0FGIlJXZoBycuVmdhJHIlhGdgIXZ0ZWYgs2bvxGIJBiLyVGdzFWbuVmdhJFIlhGdg02JJBSIzJ3b0l2cpZHIs8GbsVGS",
+       "expert": "~=ESZ5JGZv92Rg8DdpBCajRXY3Byb0ByZul2bnBSdvlHIlJXQg4ycuVmdhJHIlhGdgQXdvJWYg0GbpZGIhBSZrFWbg8Gdgcmbp92ZgUmcnkXZoRFIuMXdgQXazlmdg8Gdgcmbp92ZgMXag0WYlRHIWRFIhBSehRmc1RXYTBibPBiLlRXazJWZ3Bic19GIy9mZgMnblZXYyBSZoRHIm9GIz9GdvhGcgU2ahRHIvRHIn5WavdGItdSSgcmbp5WZ2VGIlhGdg4WSgEydv5GIl12boBiclhGIzlGIzlGa0BykAKOI5F2dhBSesZGIvRHIn5WavdGI0dibzlGIlh2Ug4ycuVmdhJHIyVGa09GIlhGdggGdpdHIlZXasByb0ByZul2bnBycpBSYuVHTg4SYuVHTgUmYg8Gdgcmbp92ZgMXagUWbh5GIyVGagQmbhByZuV3b5BSeyVmdgM3Jlh2Ug4SZ2lmcyFGIvRHIn5WavdGIzlGIuVmdhJHI3VmbgEGIu92buJXZ0ZWYgUGa0BibJBiLz5WZ2FmcgUGa0BCajRXY3Byb0ByZul2bnBSbnkEITCo4gQXYlByb0ByZul2bnBCdv5GItdSSgUWbpRHaj5WdsBCdBBiLzV2c19GagIXalhGdg4WYlx2Yg8Gdgcmbp92Zg02JJBiblhGVg4ycuVmdhJHIlhGdgQWZlZGIvRHIn5WavdGItdSSgcmbp5mcv1GIlhGdg4WSg4SehRGI5NXdiBSYgUmYg8Gdgcmbp92ZgMXagc3byJ3bt9GVg4icld3bUBSZoRHI0FGIlJXZoBycuVmdhJHIlhGdgIXZ0ZWYgs2bvxGIJBiLyVGdzFWbuVmdhJFIlhGdg02JJBSIzJ3b0l2cpZHIs8GbsVGS"
+      },
+      "questions": {
+       "explorer": [
+        {
+         "text": "Who is speaking?",
+         "options": [
+          "a king",
+          "the Ravenmaster",
+          "a ghost"
+         ],
+         "check": "1kaecy4ceqs"
+        },
+        {
+         "text": "What is he going to do in the morning?",
+         "options": [
+          "feed the ravens",
+          "clean the houses",
+          "take photos"
+         ],
+         "check": "1h9juj2k6fu"
+        },
+        {
+         "text": "What is going to happen in the afternoon?",
+         "options": [
+          "A raven is going to leave.",
+          "A new raven is going to arrive.",
+          "The Tower is going to close."
+         ],
+         "check": "1y3a4yq066"
+        },
+        {
+         "text": "What is the new raven's name going to be?",
+         "options": [
+          "Lily",
+          "Luna",
+          "Lucy"
+         ],
+         "check": "6fmpdygk15"
+        }
+       ],
+       "expert": [
+        {
+         "text": "What is the Ravenmaster going to do in the morning?",
+         "options": [
+          "feed the ravens",
+          "watch TV",
+          "visit London Zoo"
+         ],
+         "check": "1w1jh5bkocs"
+        },
+        {
+         "text": "What is he NOT going to do at lunchtime?",
+         "options": [
+          "watch the ravens",
+          "eat",
+          "work"
+         ],
+         "check": "216y1kv0zmd"
+        },
+        {
+         "text": "Who is going to visit on Saturday?",
+         "options": [
+          "the King",
+          "a school class",
+          "a TV team"
+         ],
+         "check": "1qmduh6bb43"
+        },
+        {
+         "text": "The new raven's name is going to be …",
+         "check": [
+          "6fmpdygk15"
+         ]
+        },
+        {
+         "text": "The TV team is going to make a … about the ravens.",
+         "check": [
+          "1k22t58os51",
+          "cbytv6pny1",
+          "1wqtp6jsjhh",
+          "1dk9vixwmx"
+         ]
+        }
+       ]
+      },
+      "hints": [
+       "~=4iKvRHIn5WavdmKgI3bmBiblR3cpxEIu4WahdWYg4WZ0NXasBCZuFGIyV2dvx2UgIKkfCPIwFGV",
+       "~==whR+J8gECdpBCZhVmUg4Cd4VGdgUGa0BycpBSZyVGS"
+      ]
+     }
+    },
+    {
+     "puzzle": {
+      "id": "rv-b",
+      "type": "multiple-choice",
+      "title": "Going to",
+      "promptBy": "karam",
+      "prompt": {
+       "explorer": "Choose the right words.",
+       "expert": "Which sentence is right?"
+      },
+      "questions": {
+       "explorer": [
+        {
+         "text": "Tomorrow I ___ feed the ravens.",
+         "options": [
+          "am going to",
+          "is going to",
+          "are going to"
+         ],
+         "check": "2gny14t6lvi"
+        },
+        {
+         "text": "Luna ___ live at the Tower.",
+         "options": [
+          "am going to",
+          "is going to",
+          "are going to"
+         ],
+         "check": "20tle5futl0"
+        },
+        {
+         "text": "We ___ find the way out!",
+         "options": [
+          "am going to",
+          "is going to",
+          "are going to"
+         ],
+         "check": "2dbu4zz4iii"
+        },
+        {
+         "text": "___ you going to help us?",
+         "options": [
+          "Am",
+          "Is",
+          "Are"
+         ],
+         "check": "ow1piwxdl3"
+        }
+       ],
+       "expert": [
+        {
+         "text": "Luna …",
+         "options": [
+          "She's going to arrive tomorrow.",
+          "She going to arrive tomorrow.",
+          "She's go to arrive tomorrow."
+         ],
+         "check": "1iyyyp27tnz"
+        },
+        {
+         "text": "The film …",
+         "options": [
+          "Are you going to watch the film?",
+          "You are going to watch the film?",
+          "Do you going to watch the film?"
+         ],
+         "check": "h0pdbzu3wt"
+        },
+        {
+         "text": "The TV team …",
+         "options": [
+          "The TV team not going to stay long.",
+          "The TV team don't going to stay long.",
+          "The TV team isn't going to stay long."
+         ],
+         "check": "2gc88m7ur4l"
+        }
+       ]
+      },
+      "hints": {
+       "explorer": [
+        "~=4SZyFGISao4gkXZoRHIvASdvlHIvASZ3BCLzlGISao4gQXag8CIlh2cg8CIlhGIs0WYgIphiDSS",
+        "~hQDIk5WYgMDI39mTg4yb0ByZul2bnBycpBiMgwyb0ByZul2bnBSbhBSM"
+       ],
+       "expert": [
+        "~==gLiJXZ2ByKgoyb0ByZul2bnpCIrAiKlJmKgQWZl5GI19WW",
+        "~=4iKvRHIn5WavdGI0dibzlmKgoTZ2lGdhdWZOBiK/YKgiDyb0ByZul2bnBSdvlHIlJXQqAiOz52bpR3clVXU"
+       ]
+      }
+     }
+    },
+    {
+     "puzzle": {
+      "id": "rv-c",
+      "type": "gap-fill",
+      "levels": [
+       "expert"
+      ],
+      "title": "Karam's plan",
+      "promptBy": "karam",
+      "prompt": "Help me with my plan. Use *going to*.",
+      "text": "We {1} find the Main Gate. Ty {2} carry the lantern. I {3} read the map. We {4} be scared!",
+      "widths": {
+       "1": 13,
+       "2": 13,
+       "3": 13,
+       "4": 16
+      },
+      "gaps": {
+       "1": [
+        "1m3qbou4zq1",
+        "nilnm37q5i"
+       ],
+       "2": [
+        "1sad3pay0aa",
+        "1wqwgeeej61"
+       ],
+       "3": [
+        "23o56gjhh8b",
+        "22gr3wpo59h"
+       ],
+       "4": [
+        "vrnmf8wmrw",
+        "10hck03crip",
+        "64gh0jf05g"
+       ]
+      },
+      "hints": [
+       "~uUmdpRXYnVmbgMXagUmbvBCdzFGbgUGaUBiLq8Gdgcmbp92ZqAyKgoSZipCIlNXV",
+       "~u8Gdgcmbp92ZgMXagIDIs8Gdgcmbp92ZgUmchBSM"
+      ]
+     }
+    },
+    {
+     "reward": {
+      "item": "item-5.webp",
+      "name": "a raven feather",
+      "codePart": "~==wQ",
+      "text": "A raven drops a black [feather] in front of Ty. On the feather there's a tiny letter!"
+     }
+    },
+    {
+     "scene": [
+      {
+       "who": "ruby",
+       "text": "I'm calling Ryan's phone … Wait! Can you hear it? It's ringing near the Main Gate!"
+      },
+      {
+       "who": "karam",
+       "text": "Let's go!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-gate",
+   "name": "Main Gate",
+   "mapPos": {
+    "x": 11,
+    "y": 58
+   },
+   "background": "bg-main-gate.webp",
+   "steps": [
+    {
+     "scene": [
+      {
+       "who": "ty",
+       "text": "The Main Gate! But there's a big lock on it."
+      },
+      {
+       "who": "ruby",
+       "text": "We're here outside! After that we're going to go home. But how? Help Lily with the map!"
+      }
+     ]
+    },
+    {
+     "puzzle": {
+      "id": "mg-a",
+      "type": "matching",
+      "title": "How are we going to get home?",
+      "promptBy": "lily",
+      "prompt": "Match the words and the meanings.",
+      "leftTitle": "word",
+      "rightTitle": "meaning",
+      "pairs": {
+       "explorer": [
+        "1yu2wzd9zou",
+        "1d3gcql2e6",
+        "1cp4q3nifis",
+        "1351806r8er",
+        "1fy9qkjxn56",
+        "vcafdtp1ft"
+       ],
+       "expert": [
+        "1yu2wzd9zou",
+        "1d3gcql2e6",
+        "1cp4q3nifis",
+        "1351806r8er",
+        "1fy9qkjxn56",
+        "vcafdtp1ft",
+        "1e57s0m9rfy",
+        "2ce4gpjdctg"
+       ]
+      },
+      "hints": [
+       "~=YKgiDiYhNGIsMXdiBiOzVmbvBSezFWZgUGa0BCa0l2dgQnchR3U",
+       "~=4Ccph2cgMJgiDSeyJXZmBCLulWYyRHIk5WdvJ3ZyVGZuVHITCo4gUmY1RFIlhGd"
+      ],
+      "left": {
+       "explorer": [
+        "the Tube",
+        "a cab",
+        "a bus",
+        "a ferry",
+        "Tower Bridge",
+        "Buckingham Palace"
+       ],
+       "expert": [
+        "the Tube",
+        "a cab",
+        "a bus",
+        "a ferry",
+        "Tower Bridge",
+        "Buckingham Palace",
+        "the Shard",
+        "a station"
+       ]
+      },
+      "right": {
+       "explorer": [
+        "London's underground train",
+        "a black London taxi",
+        "a famous bridge next to the Tower",
+        "a ship that takes passengers across the water",
+        "big and red, it has got two floors",
+        "the King's home in London"
+       ],
+       "expert": [
+        "London's underground train",
+        "a black London taxi",
+        "a famous bridge next to the Tower",
+        "a place where trains stop",
+        "a ship that takes passengers across the water",
+        "big and red, it has got two floors",
+        "the King's home in London",
+        "the tallest building in London"
+       ]
+      }
+     }
+    },
+    {
+     "puzzle": {
+      "id": "mg-b",
+      "type": "gap-fill",
+      "levels": [
+       "expert"
+      ],
+      "title": "Ruby's way home",
+      "promptBy": "ruby",
+      "prompt": "Here's my plan. Can you fill in the words?",
+      "wordBox": [
+       "station",
+       "Tube",
+       "across",
+       "cab",
+       "tourists"
+      ],
+      "text": "First we're going to walk to Tower Hill {1}. Then we're going to take the {2}. Lily wants to walk {3} Tower Bridge – but it's too late. A {4} is too expensive. At night there aren't many {5}.",
+      "gaps": {
+       "1": [
+        "peyojl7oxm"
+       ],
+       "2": [
+        "1q3fjruuyhx",
+        "24las3pv43f"
+       ],
+       "3": [
+        "13ov0x1bsnz",
+        "2gausbh2mfg"
+       ],
+       "4": [
+        "jnjr4qwvol",
+        "p2b0r7mqud"
+       ],
+       "5": [
+        "1ftmicskbms",
+        "rngfjb21hq"
+       ]
+      },
+      "hints": [
+       "~=YKgiDSYgQXYgA3b0NHIz5WahJHV",
+       "~uUmY1RFIyACLu9Wa0FGdzBSM"
+      ]
+     }
+    },
+    {
+     "scene": [
+      {
+       "who": "narrator",
+       "text": "Suddenly something jumps out from behind a lantern: “BOOOO!”",
+       "sfx": "boo"
+      },
+      {
+       "who": "ty",
+       "text": "AAAAH!"
+      },
+      {
+       "who": "ryan",
+       "text": "Ha ha! It's only me! I was hiding. I wanted to scare you!"
+      },
+      {
+       "who": "karam",
+       "text": "Ryan! You … you idiot!"
+      },
+      {
+       "who": "ryan",
+       "text": "Sorry! Thanks for my hat. And look – I found this old paper next to the gate. But I can't open the lock."
+      }
+     ]
+    },
+    {
+     "reward": {
+      "item": "item-6.webp",
+      "name": "an old paper",
+      "codePart": "~==QR",
+      "text": "Ryan gives you an old paper. Open it in your bag to read it!",
+      "detail": "~=4ydv5GI0lGIn5WakFWZyBSZyFGI19WWg4iNK4yayFGZgUGa0BibpBCdodWasBSdvlHIzVmdpdGI0lEIuUjCuQWYlhGIzlGag42bgQXagMnchV2dg4WY5JFIuQjCuQXaggGdpdHIy92bkBSYg4WZw9GIuF2YgU3bZBiLzogLkFWZoBycphGIu9GI0lGIzJXYldHIn5WaLBSZoRFIuIjCu0WZoRHIm9GIzR3bsBCdvdGIlZXYoBycuVmdhJFIuEjCqojclRmcvBycphGdg4WagMnclRHdlxGIyV3b5BCd1BlK"
+     }
+    },
+    {
+     "puzzle": {
+      "id": "mg-c",
+      "type": "code-lock",
+      "kind": "letters",
+      "length": 6,
+      "title": "The secret code",
+      "promptBy": "ryan",
+      "prompt": "The lock has got six letters. Read the old paper and use the letters from your bag!",
+      "note": "📜 *Put your letters in this order:*\n1. Ravens have got lots of them.\n2. The King wears it on his head.\n3. You can open a door with it.\n4. Ryan wears it on his head.\n5. It gives you light in the dark.\n6. You are reading it now.",
+      "slotImages": {
+       "explorer": [
+        "item-5.webp",
+        "item-3.webp",
+        "item-1.webp",
+        "item-4.webp",
+        "item-2.webp",
+        "item-6.webp"
+       ]
+      },
+      "hints": {
+       "explorer": [
+        "~uIXZ0RXZsBSYgQ3bnBychhGI0NWZqJ2bgknclZXRg4yZhJGIyV3b5BiblB3T",
+        "~uEEITCo4g42dvJ3YgUGa0BycpBiMg4yQgMJgiDiclhGdhVmZgUGa0BycpBSM"
+       ],
+       "expert": [
+        "~uIXZ0RXZsBSYgQ3bnBychhGI0NWZqJ2bgknclZXRg4yZhJGIyV3b5BiblB3T",
+        "~=4SeltGIzACLud3byNGIyACLyVGa0FWZmBSM"
+       ]
+      },
+      "check": "1j85cn6mbs2"
+     }
+    }
+   ]
+  }
+ ],
+ "finale": {
+  "gate": "bg-main-gate.webp",
+  "background": "bg-finish.webp",
+  "lines": [
+   {
+    "who": "narrator",
+    "text": "CLICK! The lock opens. The big gate opens slowly …"
+   },
+   {
+    "who": "ruby",
+    "text": "You're out! Hooray!"
+   },
+   {
+    "who": "lily",
+    "text": "And it isn't midnight yet!"
+   },
+   {
+    "who": "ryan",
+    "text": "Sorry again. Next time I'm not going to hide. … Maybe."
+   },
+   {
+    "who": "ty",
+    "text": "Tonight was the spookiest – and the best – night of my life!"
+   },
+   {
+    "who": "karam",
+    "text": "Come on. Let's take the Tube home."
+   }
+  ]
+ },
+ "built": "2026-12-11T13:22:24.139Z"
+}

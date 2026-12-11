@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Raum bauen – room.source.json → room.json</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 16px; line-height: 1.5; color: #222; }
+  h1 { font-size: 1.5em; }
+  #drop { border: 3px dashed #888; border-radius: 14px; padding: 40px 20px; text-align: center; background: #f6f6f6; }
+  #drop.over { background: #e8f0ff; border-color: #3b5a9a; }
+  .ok { color: #1f7a3c; font-weight: 700; } .err { color: #a3231c; font-weight: 700; } .warn { color: #8a6514; }
+  button, label.btn { display: inline-block; min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 2px solid #3b5a9a; background: #fff; font: inherit; cursor: pointer; }
+  code { background: #eee; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Raum bauen</h1>
+<p>Diese Seite wandelt die Arbeitsdatei <code>room.source.json</code> (Lösungen im Klartext) in die
+<code>room.json</code> für das Spiel um. Die Lösungen werden dabei gehasht, Hinweise und Hörtexte verschleiert.
+Es wird nichts hochgeladen – alles passiert in diesem Browserfenster.</p>
+<div id="drop">
+  <p><strong>room.source.json hierher ziehen</strong> oder</p>
+  <label class="btn">Datei auswählen <input id="file" type="file" accept=".json,application/json" hidden></label>
+</div>
+<div id="out"></div>
+<p>Danach die heruntergeladene <code>room.json</code> nach <code>rooms/&lt;raum-id&gt;/room.json</code> legen.</p>
+<script src="../engine/hash.js"></script>
+<script src="build-core.js"></script>
+<script>
+  var out = document.getElementById('out');
+  function handle(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      out.innerHTML = '';
+      var src;
+      try { src = JSON.parse(r.result); } catch (e) { out.innerHTML = '<p class="err">Die Datei ist kein gültiges JSON: ' + e.message + '</p>'; return; }
+      var res = ERBuild.buildRoom(src);
+      res.errors.forEach(function (e) { out.insertAdjacentHTML('beforeend', '<p class="err">Fehler: ' + e + '</p>'); });
+      res.warnings.forEach(function (w) { out.insertAdjacentHTML('beforeend', '<p class="warn">Hinweis: ' + w + '</p>'); });
+      if (res.errors.length) return;
+      var blob = new Blob([JSON.stringify(res.room, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'room.json'; a.textContent = 'room.json herunterladen';
+      a.className = 'btn';
+      var p = document.createElement('p'); p.className = 'ok'; p.textContent = 'Fertig: Raum „' + res.room.title + '“ mit ' + res.room.locations.length + ' Orten. ';
+      out.appendChild(p); out.appendChild(a);
+    };
+    r.readAsText(file);
+  }
+  document.getElementById('file').addEventListener('change', function (e) { if (e.target.files[0]) handle(e.target.files[0]); });
+  var drop = document.getElementById('drop');
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+  drop.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
