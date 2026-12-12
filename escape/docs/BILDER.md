@@ -30,11 +30,11 @@ austauscht, muss die Zielflächen (`targets`) in der Raumdatei neu einmessen.
 
 | Datei | Aussehen | Verwendung |
 |---|---|---|
-| `char-ty` | lockige dunkle Haare, grüne Kapuzenjacke, Rucksack, Laterne | Szenen, Rundbild bei Aufgaben |
-| `char-karam` | glatte schwarze Haare, blaue Steppjacke, gestreifter Schal, alte Burgkarte | Szenen, Aufgaben |
-| `char-ruby` | rote Haare im Pferdeschwanz, gelbe Regenjacke, Handy | Chat-Nachrichten, alle Hinweise |
-| `char-lily` | schwarze Haare mit Haarreif, Brille, lila Mantel, Tablet und Notizbuch | Chat-Nachrichten mit Fakten |
-| `char-ryan` | blonde Haare, rote Bommelmütze, orangefarbener Hoodie | Main Gate, Schluss |
+| `char-ty` | Schwarzer Junge, kurze dunkle Naturlocken, senfgelber Hoodie, dunkelgrüne Hose, braune Stiefel, kleiner oranger Rucksack, Laterne | Szenen, Rundbild bei Aufgaben |
+| `char-karam` | Junge mit pakistanischen Wurzeln, tiefbrauner Hautton, kurze schwarze Haare, blaue Steppjacke, rot-weiß gestreifter Schal, aufgerollte Burgkarte | Szenen, Aufgaben |
+| `char-ruby` | kastanienbraune Wellenhaare in langem seitlichem Zopf, korallenrote Regenjacke, Jeans, Handy | Chat-Nachrichten, alle Hinweise |
+| `char-lily` | ostasiatische Gesichtszüge, lange schwarze Haare mit grünem Haarreif, runde Brille, lila Mantel, Tablet und Notizbuch | Chat-Nachrichten mit Fakten |
+| `char-ryan` | lockige hellbraune Haare, **keine Mütze**, orangefarbener Hoodie, Jeans (die rote Mütze ist nur Gegenstand `item-4`) | Main Gate, Schluss |
 
 ## Gegenstände (Inventar)
 

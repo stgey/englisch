@@ -1661,7 +1661,7 @@
       "name": "an old paper",
       "codePart": "~==QR",
       "text": "Ryan gives you an old paper. Open it in your bag to read it!",
-      "detail": "~=4ydv5GI0lGIn5WakFWZyBSZyFGI19WWg4iNK4yayFGZgUGa0BibpBCdodWasBSdvlHIzVmdpdGI0lEIuUjCuQWYlhGIzlGag42bgQXagMnchV2dg4WY5JFIuQjCuQXaggGdpdHIy92bkBSYg4WZw9GIuF2YgU3bZBiLzogLkFWZoBycphGIu9GI0lGIzJXYldHIn5WaLBSZoRFIuIjCu0WZoRHIm9GIzR3bsBCdvdGIlZXYoBycuVmdhJFIuEjCqojclRmcvBycphGdg4WagMnclRHdlxGIyV3b5BCd1BlK"
+      "detail": "~=4ydv5GI0lGIn5WakFWZyBSZyFGI19WWg4iNK4yayFGZgUGa0BibpBCdodWasBSdvlHIzVmdpdGI0lEIuUjCuM3JuFWeSBycnQXagQmbhBCLkVmcgM3J0lEIuQjCuQXaggGdpdHIy92bkBSYg4WZw9GIuF2YgU3bZBiLzogLkFWZoBycphGIu9GI0lGIzJXYldHIn5WaLBSZoRFIuIjCu0WZoRHIm9GIzR3bsBCdvdGIlZXYoBycuVmdhJFIuEjCqojclRmcvBycphGdg4WagMnclRHdlxGIyV3b5BCd1BlK"
      }
     },
     {
@@ -1673,7 +1673,7 @@
       "title": "The secret code",
       "promptBy": "ryan",
       "prompt": "The lock has got six letters. Read the old paper and use the letters from your bag!",
-      "note": "📜 *Put your letters in this order:*\n1. Ravens have got lots of them.\n2. The King wears it on his head.\n3. You can open a door with it.\n4. Ryan wears it on his head.\n5. It gives you light in the dark.\n6. You are reading it now.",
+      "note": "📜 *Put your letters in this order:*\n1. Ravens have got lots of them.\n2. The King wears it on his head.\n3. You can open a door with it.\n4. It's red, and it's Ryan's.\n5. It gives you light in the dark.\n6. You are reading it now.",
       "slotImages": {
        "explorer": [
         "item-5.webp",
@@ -1730,5 +1730,5 @@
    }
   ]
  },
- "built": "2026-12-11T13:22:24.139Z"
+ "built": "2026-12-12T09:25:10.640Z"
 }

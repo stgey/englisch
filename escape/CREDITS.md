@@ -3,7 +3,7 @@
 | Was | Quelle | Lizenz |
 |---|---|---|
 | Szenen, Figuren, Gegenstände (`rooms/tower/assets/`) | mit Canva erzeugt für diesen Unterricht | Nutzung gemäß Canva-Lizenz |
-| Freistellung der Figuren/Gegenstände | `rembg` mit dem Modell `isnet-general-use` | MIT |
+| Freistellung der Gegenstände (Figuren kamen bereits freigestellt aus Canva) | `rembg` mit dem Modell `isnet-general-use` | MIT |
 | Schrift **Cinzel** (`themes/fairytale/fonts/`) | Natanael Gama, Google Fonts | SIL Open Font License 1.1 (`OFL-Cinzel.txt`) |
 | Schrift **Atkinson Hyperlegible** | Braille Institute of America, Google Fonts | SIL Open Font License 1.1 (`OFL-AtkinsonHyperlegible.txt`) |
 | Symbole (`themes/fairytale/icons.svg`) | selbst gezeichnet für dieses Projekt | frei |
